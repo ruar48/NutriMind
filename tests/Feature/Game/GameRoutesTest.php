@@ -9,7 +9,7 @@ it('keeps every game route except sign-in behind a token and the learner role', 
         ->filter(fn (RoutingRoute $route): bool => Str::startsWith((string) $route->getName(), 'game.'))
         ->reject(fn (RoutingRoute $route): bool => $route->getName() === 'game.login');
 
-    expect($routes)->toHaveCount(6);
+    expect($routes)->toHaveCount(7);
     $routes->each(fn (RoutingRoute $route) => expect($route->middleware())->toContain('api', 'auth:sanctum', 'role:student'));
 });
 

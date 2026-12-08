@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Game\LeaderboardController;
 use App\Http\Controllers\Game\LoginController;
 use App\Http\Controllers\Game\ProfileController;
 use App\Http\Controllers\Game\ProgressSyncController;
@@ -38,5 +39,6 @@ Route::prefix('v1/game')->name('game.')->group(function () {
         Route::get('quizzes/{gameQuiz}', [QuizController::class, 'show'])->name('quizzes.show');
         Route::post('quizzes/{gameQuiz}/attempts', [QuizAttemptController::class, 'store'])->name('quizzes.attempts.store');
         Route::post('sync', ProgressSyncController::class)->name('sync');
+        Route::get('leaderboard', LeaderboardController::class)->name('leaderboard');
     });
 });
