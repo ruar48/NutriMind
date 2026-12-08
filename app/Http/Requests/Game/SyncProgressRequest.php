@@ -32,6 +32,7 @@ class SyncProgressRequest extends FormRequest
     {
         $checkpointsPerMission = (int) config('nutrimind.game.checkpoints_per_mission');
         $questionsPerCheckpoint = (int) config('nutrimind.game.questions_per_checkpoint');
+        $questionsPerRun = (int) config('nutrimind.game.mind_challenge.questions_per_run');
 
         return [
             'studentId' => ['required', 'string', Rule::in([(string) $this->user()->getKey()])],
@@ -43,8 +44,21 @@ class SyncProgressRequest extends FormRequest
             'missions.*.checkpoints.*.checkpointId' => ['required', 'string', 'max:60'],
             'missions.*.checkpoints.*.completed' => ['required', 'boolean'],
             'missions.*.checkpoints.*.correctCount' => ['required', 'integer', 'between:0,'.$questionsPerCheckpoint],
+            'missions.*.checkpoints.*.responses' => ['sometimes', 'array', 'max:'.$questionsPerCheckpoint],
+            'missions.*.checkpoints.*.responses.*' => ['array'],
+            'missions.*.checkpoints.*.responses.*.questionId' => ['required', 'string', 'max:80'],
+            'missions.*.checkpoints.*.responses.*.correct' => ['required', 'boolean'],
+            'missions.*.checkpoints.*.responses.*.questionText' => ['nullable', 'string', 'max:1000'],
+            'missions.*.checkpoints.*.responses.*.selectedAnswer' => ['nullable', 'string', 'max:500'],
+            'missions.*.checkpoints.*.responses.*.correctAnswer' => ['nullable', 'string', 'max:500'],
             'collectedRewards' => ['present', 'array', 'max:500'],
             'collectedRewards.*' => ['string', 'max:255'],
+            'mindChallengeRuns' => ['sometimes', 'array', 'max:'.(int) config('nutrimind.game.mind_challenge.max_runs_per_sync')],
+            'mindChallengeRuns.*' => ['array'],
+            'mindChallengeRuns.*.runId' => ['required', 'string', 'max:40', 'distinct'],
+            'mindChallengeRuns.*.correctCount' => ['required', 'integer', 'between:0,'.$questionsPerRun],
+            'mindChallengeRuns.*.wrongCount' => ['required', 'integer', 'between:0,'.$questionsPerRun],
+            'mindChallengeRuns.*.playedAt' => ['nullable', 'date'],
         ];
     }
 
@@ -60,6 +74,12 @@ class SyncProgressRequest extends FormRequest
             'missions.*.missionId' => 'mission ID',
             'missions.*.checkpoints' => 'checkpoints',
             'missions.*.checkpoints.*.correctCount' => 'correct answer count',
+            'missions.*.checkpoints.*.responses' => 'checkpoint answers',
+            'missions.*.checkpoints.*.responses.*.questionId' => 'question ID',
+            'mindChallengeRuns' => 'mind challenge runs',
+            'mindChallengeRuns.*.runId' => 'mind challenge run ID',
+            'mindChallengeRuns.*.correctCount' => 'mind challenge correct answer count',
+            'mindChallengeRuns.*.wrongCount' => 'mind challenge wrong answer count',
         ];
     }
 
@@ -73,6 +93,7 @@ class SyncProgressRequest extends FormRequest
         return [
             'studentId.in' => 'This save belongs to another learner. Sign in as that learner to upload it.',
             'missions.*.missionId.distinct' => 'Each mission can appear only once in the save.',
+            'mindChallengeRuns.*.runId.distinct' => 'Each mind challenge run can appear only once in the save.',
         ];
     }
 }

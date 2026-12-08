@@ -46,7 +46,8 @@ class MissionProgressController extends Controller
     }
 
     /**
-     * Show every eligible learner's status on the mission, for all the teacher's matching classrooms or one of them.
+     * Show every eligible learner's status on the mission and how they answered its checkpoint questions, for all
+     * the teacher's matching classrooms or one of them.
      */
     #[Authorize('viewProgress', 'mission')]
     public function show(Request $request, Mission $mission, LearnerRoster $roster, MissionProgressReport $report): View
@@ -65,6 +66,7 @@ class MissionProgressController extends Controller
             'status' => $status,
             'completion' => $report->completionFor([$mission], $classroomIds)[$mission->getKey()],
             'learners' => $report->learners($mission, $classroomIds, $status),
+            'checkpointQuestions' => $report->checkpointQuestions($mission, $classroomIds),
         ]);
     }
 }

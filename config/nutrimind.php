@@ -80,6 +80,16 @@ return [
         'questions_per_checkpoint' => 5,
         'points_per_correct_answer' => 10,
 
+        // "Test the Mind" challenges (the game's MindChallengePanel): each run asks this many questions, a correct
+        // answer adds points and a wrong one takes points away. The game uploads every run's counts, and the server
+        // works out the points from them; the most runs one sync may carry is "max_runs_per_sync".
+        'mind_challenge' => [
+            'questions_per_run' => 3,
+            'points_per_correct' => 5,
+            'points_per_wrong' => 3,
+            'max_runs_per_sync' => 1000,
+        ],
+
         // The game's worlds and the subject codes each one teaches: the admin mission form uses them to suggest
         // a "Game mission ID" (G{grade}-{world}-M{number}) for the chosen subject and grade.
         'worlds' => [

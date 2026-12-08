@@ -4,6 +4,7 @@ use App\Enums\GradeLevel;
 use App\Enums\MissionType;
 use App\Enums\ProgressStatus;
 use App\Enums\UserRole;
+use App\Models\CheckpointAnswer;
 use App\Models\Classroom;
 use App\Models\Mission;
 use App\Models\MissionProgress;
@@ -299,5 +300,43 @@ describe('show', function () {
             ->get(route('teacher.missions.show', [$mission, 'status' => 'completed']))
             ->assertOk()
             ->assertSeeText('No learners match your filters');
+    });
+
+    it('summarizes the checkpoint answers of the teacher’s learners with who missed each question', function () {
+        $data = missionPagesSetup();
+        $progressOf = fn (User $learner): MissionProgress => MissionProgress::query()
+            ->where('mission_id', $data['rainbow']->id)
+            ->where('student_id', $learner->id)
+            ->sole();
+        $vegetable = ['checkpoint_key' => 'CP1', 'question_key' => 'CP1-Q1', 'position' => 1, 'question_text' => 'Which food is a vegetable?', 'correct_answer' => 'Carrot'];
+        $water = ['checkpoint_key' => 'CP1', 'question_key' => 'CP1-Q2', 'position' => 2, 'question_text' => 'What should you drink most?', 'correct_answer' => 'Water'];
+        CheckpointAnswer::factory()->for($progressOf($data['learners']['Ana Cruz']))->create([...$vegetable, 'selected_answer' => 'Carrot']);
+        CheckpointAnswer::factory()->wrong()->for($progressOf($data['learners']['Ana Cruz']))->create([...$water, 'selected_answer' => 'Soda']);
+        CheckpointAnswer::factory()->wrong()->for($progressOf($data['learners']['Ben Reyes']))->create([...$vegetable, 'selected_answer' => 'Candy']);
+        CheckpointAnswer::factory()->for($progressOf($data['learners']['Ben Reyes']))->create([...$water, 'selected_answer' => 'Water']);
+        $outsiderProgress = MissionProgress::query()->where('mission_id', $data['rainbow']->id)->whereNotIn('student_id', [$data['learners']['Ana Cruz']->id, $data['learners']['Ben Reyes']->id])->sole();
+        CheckpointAnswer::factory()->wrong()->for($outsiderProgress)->create([...$water, 'selected_answer' => 'Juice']);
+
+        $response = $this->actingAs($data['teacher'])->get(route('teacher.missions.show', $data['rainbow']));
+
+        $response->assertOk()
+            ->assertSeeTextInOrder(['Checkpoint answers', 'Which food is a vegetable?', 'Correct answer: “Carrot”', '50.0% · 1 of 2 learners', 'Ben Reyes', 'chose “Candy”', 'What should you drink most?', 'Ana Cruz', 'chose “Soda”'])
+            ->assertDontSeeText('Juice');
+        expect(collect($response->viewData('checkpointQuestions'))->map(fn (array $row): array => [
+            $row['questionKey'], $row['answered'], $row['correct'], $row['missRate'],
+            array_map(fn (array $miss): string => $miss['student']->name.': '.$miss['selectedAnswer'], $row['misses']),
+        ])->all())->toBe([
+            ['CP1-Q1', 2, 1, 50.0, ['Ben Reyes: Candy']],
+            ['CP1-Q2', 2, 1, 50.0, ['Ana Cruz: Soda']],
+        ]);
+    });
+
+    it('explains when no checkpoint answers have synced yet', function () {
+        $data = missionPagesSetup();
+
+        $this->actingAs($data['teacher'])
+            ->get(route('teacher.missions.show', $data['rainbow']))
+            ->assertOk()
+            ->assertSeeText('No checkpoint answers yet');
     });
 });

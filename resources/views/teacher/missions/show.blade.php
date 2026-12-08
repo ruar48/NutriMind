@@ -156,5 +156,7 @@
                 @endif
             </x-table>
         @endif
+
+        <x-monitoring.checkpoint-questions :questions="$checkpointQuestions" />
     @endif
 </x-layouts.app>

@@ -14,7 +14,7 @@ dataset('application tables', [[[
     'reward_student', 'quizzes', 'classroom_quiz', 'question_bank_items', 'quiz_questions', 'quiz_attempts',
     'quiz_attempt_answers', 'mission_progress', 'activity_progress', 'lesson_plans', 'learning_activity_lesson_plan',
     'lesson_plan_mission', 'lesson_plan_quiz', 'learner_feedback', 'forum_categories', 'forum_threads',
-    'forum_replies', 'forum_reports', 'settings',
+    'forum_replies', 'forum_reports', 'settings', 'checkpoint_answers', 'mind_challenge_runs',
 ]]]);
 
 it('defines exactly the foreign keys and delete actions of the schema contract', function (array $tables) {
@@ -94,6 +94,8 @@ it('defines exactly the foreign keys and delete actions of the schema contract',
         'forum_reports.forum_reply_id -> forum_replies (cascade)',
         'forum_reports.reporter_id -> users (cascade)',
         'forum_reports.resolved_by -> users (set null)',
+        'checkpoint_answers.mission_progress_id -> mission_progress (cascade)',
+        'mind_challenge_runs.student_id -> users (cascade)',
     ])->sort()->values()->all());
 })->with('application tables');
 
@@ -151,6 +153,8 @@ it('defines exactly the unique constraints and indexes of the schema contract', 
         'forum_threads(status)',
         'forum_threads(forum_category_id,last_activity_at)',
         'settings(key) unique',
+        'checkpoint_answers(mission_progress_id,question_key) unique',
+        'mind_challenge_runs(student_id,run_key) unique',
     ])->sort()->values()->all());
 })->with('application tables');
 

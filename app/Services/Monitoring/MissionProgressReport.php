@@ -5,6 +5,7 @@ namespace App\Services\Monitoring;
 use App\Enums\MissionType;
 use App\Enums\ProgressStatus;
 use App\Enums\UserRole;
+use App\Models\CheckpointAnswer;
 use App\Models\Classroom;
 use App\Models\Mission;
 use App\Models\MissionProgress;
@@ -16,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Str;
 
 /**
  * Builds the teacher's mission progress pages.
@@ -217,6 +219,66 @@ final class MissionProgressReport
             ->orderBy('users.id')
             ->paginate(self::LEARNERS_PER_PAGE)
             ->withQueryString();
+    }
+
+    /**
+     * Summarize the learners' answers to each checkpoint question of the mission, in checkpoint and question order,
+     * with the learners of the classrooms who missed it and what they chose.
+     *
+     * The questions live in the game, so a question's text and correct answer are the latest the game sent; they are
+     * null when only saves from before the game sent them arrived.
+     *
+     * @param  list<int>  $classroomIds  classrooms whose learners can play the mission
+     * @return list<array{checkpoint: string, questionKey: string, questionText: ?string, correctAnswer: ?string, answered: int, correct: int, missRate: float, misses: list<array{student: User, selectedAnswer: ?string}>}>
+     */
+    public function checkpointQuestions(Mission $mission, array $classroomIds): array
+    {
+        $answers = CheckpointAnswer::query()
+            ->join('mission_progress', 'mission_progress.id', '=', 'checkpoint_answers.mission_progress_id')
+            ->where('mission_progress.mission_id', $mission->getKey())
+            ->whereIn('mission_progress.student_id', fn (QueryBuilder $students) => $students
+                ->select('student_id')
+                ->from('classroom_student')
+                ->whereIn('classroom_id', $classroomIds))
+            ->orderBy('checkpoint_answers.checkpoint_key')
+            ->orderBy('checkpoint_answers.position')
+            ->orderByDesc('checkpoint_answers.updated_at')
+            ->get(['checkpoint_answers.*', 'mission_progress.student_id']);
+
+        if ($answers->isEmpty()) {
+            return [];
+        }
+
+        $students = User::query()->whereKey($answers->pluck('student_id')->unique()->all())->get()->keyBy('id');
+
+        return $answers
+            ->groupBy('question_key')
+            ->map(function (EloquentCollection $questionAnswers, string $questionKey) use ($students): array {
+                $first = $questionAnswers->first();
+                $answered = $questionAnswers->count();
+                $correct = $questionAnswers->where('is_correct', true)->count();
+
+                return [
+                    'checkpoint' => $first->checkpoint_key,
+                    'questionKey' => $questionKey,
+                    'questionText' => $questionAnswers->pluck('question_text')->filter()->first(),
+                    'correctAnswer' => $questionAnswers->pluck('correct_answer')->filter()->first(),
+                    'answered' => $answered,
+                    'correct' => $correct,
+                    'missRate' => round(($answered - $correct) / $answered * 100, 1),
+                    'misses' => $questionAnswers
+                        ->where('is_correct', false)
+                        ->map(fn (CheckpointAnswer $answer): array => [
+                            'student' => $students->get($answer->student_id),
+                            'selectedAnswer' => $answer->selected_answer,
+                        ])
+                        ->sortBy(fn (array $miss): string => Str::lower($miss['student']->name))
+                        ->values()
+                        ->all(),
+                ];
+            })
+            ->values()
+            ->all();
     }
 
     /**

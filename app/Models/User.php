@@ -173,6 +173,16 @@ class User extends Authenticatable
     }
 
     /**
+     * Get the learner's "Test the Mind" challenge runs from the game.
+     *
+     * @return HasMany<MindChallengeRun, $this>
+     */
+    public function mindChallengeRuns(): HasMany
+    {
+        return $this->hasMany(MindChallengeRun::class, 'student_id');
+    }
+
+    /**
      * Get the learner's learning activity progress records.
      *
      * @return HasMany<ActivityProgress, $this>

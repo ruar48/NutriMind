@@ -10,7 +10,8 @@ use Illuminate\Container\Attributes\Scoped;
 /**
  * Recalculates a learner's total points (XP) and level from what the server has recorded.
  *
- * Total = the points of every mission progress record + the best submitted score of every quiz. The total is
+ * Total = the points of every mission progress record + the best submitted score of every quiz + the points of the
+ * "Test the Mind" challenges (correct answers add, wrong answers take away), never below zero. The total is
  * rebuilt from the records instead of being added to, so a repeated game sync or a quiz retake never counts the
  * same points twice, and the number the game keeps on the device is never trusted.
  */
@@ -40,7 +41,15 @@ class StudentPoints
             ->pluck('best_score')
             ->sum();
 
-        $totalPoints = $missionPoints + $quizPoints;
+        $mindChallengeAnswers = $student->mindChallengeRuns()
+            ->toBase()
+            ->selectRaw('coalesce(sum(correct_count), 0) as correct, coalesce(sum(wrong_count), 0) as wrong')
+            ->first();
+
+        $mindChallengePoints = (int) $mindChallengeAnswers->correct * (int) config('nutrimind.game.mind_challenge.points_per_correct')
+            - (int) $mindChallengeAnswers->wrong * (int) config('nutrimind.game.mind_challenge.points_per_wrong');
+
+        $totalPoints = max(0, $missionPoints + $quizPoints + $mindChallengePoints);
 
         $profile->forceFill([
             'total_points' => $totalPoints,

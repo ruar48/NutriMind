@@ -1,6 +1,8 @@
 <?php
 
 use App\Enums\ProgressStatus;
+use App\Models\CheckpointAnswer;
+use App\Models\MindChallengeRun;
 use App\Models\Mission;
 use App\Models\MissionProgress;
 use App\Models\Reward;
@@ -158,6 +160,148 @@ it('rejects a save the game could not have produced', function (array $mission, 
     'more checkpoints than a mission has' => [gameSaveMission('G5-ENG-M1', [5, 5, 5, 5]), 'missions.0.checkpoints', 'The checkpoints field must not have more than 3 items.'],
     'no mission ID' => [['finalChallengeComplete' => false, 'checkpoints' => []], 'missions.0.missionId', 'The mission ID field is required.'],
 ]);
+
+/**
+ * One completed checkpoint of a save whose answers carry the texts the game shows.
+ *
+ * @param  list<array{0: string, 1: bool, 2: string}>  $answers  question ID, correct, chosen answer
+ * @return array<string, mixed>
+ */
+function gameSaveCheckpoint(string $checkpointId, array $answers): array
+{
+    return [
+        'checkpointId' => $checkpointId,
+        'completed' => true,
+        'correctCount' => count(array_filter(array_column($answers, 1))),
+        'pointsEarned' => 0,
+        'rewardName' => '',
+        'responses' => array_map(fn (array $answer): array => [
+            'questionId' => $answer[0],
+            'selectedIndex' => 1,
+            'correct' => $answer[1],
+            'questionText' => 'Question '.$answer[0].'?',
+            'selectedAnswer' => $answer[2],
+            'correctAnswer' => 'Carrot',
+        ], $answers),
+    ];
+}
+
+/**
+ * One "Test the Mind" run of a save.
+ *
+ * @return array<string, mixed>
+ */
+function gameSaveMindRun(string $runId, int $correctCount, int $wrongCount): array
+{
+    return ['runId' => $runId, 'correctCount' => $correctCount, 'wrongCount' => $wrongCount, 'playedAt' => '2026-11-24T01:30:00Z'];
+}
+
+describe('checkpoint answers', function () {
+    it('stores each answer of the completed checkpoints with the texts the game sent', function () {
+        $student = User::factory()->student()->create();
+        Mission::factory()->create(['game_key' => 'G5-ENG-M1']);
+        Sanctum::actingAs($student);
+
+        $this->postJson(route('game.sync'), gameSave($student, [[
+            'missionId' => 'G5-ENG-M1',
+            'finalChallengeComplete' => false,
+            'checkpoints' => [
+                gameSaveCheckpoint('CP1', [['CP1-Q1', true, 'Carrot'], ['CP1-Q2', false, 'Candy']]),
+                [...gameSaveCheckpoint('CP2', [['CP2-Q1', true, 'Carrot']]), 'completed' => false],
+            ],
+        ]]))->assertOk();
+
+        expect(CheckpointAnswer::query()->orderBy('position')->get()->map(fn (CheckpointAnswer $answer): array => $answer->only([
+            'checkpoint_key', 'question_key', 'position', 'question_text', 'selected_answer', 'correct_answer', 'is_correct',
+        ]))->all())->toBe([
+            ['checkpoint_key' => 'CP1', 'question_key' => 'CP1-Q1', 'position' => 1, 'question_text' => 'Question CP1-Q1?', 'selected_answer' => 'Carrot', 'correct_answer' => 'Carrot', 'is_correct' => true],
+            ['checkpoint_key' => 'CP1', 'question_key' => 'CP1-Q2', 'position' => 2, 'question_text' => 'Question CP1-Q2?', 'selected_answer' => 'Candy', 'correct_answer' => 'Carrot', 'is_correct' => false],
+        ]);
+    });
+
+    it('replaces a checkpoint\'s answers only with answers that have at least as many correct ones', function () {
+        $student = User::factory()->student()->create();
+        Mission::factory()->create(['game_key' => 'G5-ENG-M1']);
+        Sanctum::actingAs($student);
+        $syncCheckpoint = fn (array $answers) => $this->postJson(route('game.sync'), gameSave($student, [[
+            'missionId' => 'G5-ENG-M1',
+            'finalChallengeComplete' => false,
+            'checkpoints' => [gameSaveCheckpoint('CP1', $answers)],
+        ]]))->assertOk();
+
+        $syncCheckpoint([['CP1-Q1', true, 'Carrot'], ['CP1-Q2', false, 'Candy']]);
+        $syncCheckpoint([['CP1-Q1', false, 'Chips'], ['CP1-Q2', false, 'Soda']]);
+
+        expect(CheckpointAnswer::query()->orderBy('position')->pluck('selected_answer')->all())->toBe(['Carrot', 'Candy']);
+
+        $syncCheckpoint([['CP1-Q1', true, 'Carrot'], ['CP1-Q2', true, 'Carrot']]);
+
+        expect(CheckpointAnswer::query()->orderBy('position')->pluck('selected_answer')->all())->toBe(['Carrot', 'Carrot']);
+    });
+});
+
+describe('mind challenge runs', function () {
+    it('adds the runs\' points to the total and counts a run uploaded again only once', function () {
+        Date::setTestNow('2026-11-24 10:00:00');
+        $student = User::factory()->student()->create();
+        Mission::factory()->create(['game_key' => 'G5-ENG-M1', 'points_reward' => 100]);
+        Sanctum::actingAs($student);
+        $save = [...gameSave($student, [gameSaveMission('G5-ENG-M1', [5])]), 'mindChallengeRuns' => [
+            gameSaveMindRun('run-a', 3, 0),
+            gameSaveMindRun('run-b', 1, 2),
+        ]];
+
+        $this->postJson(route('game.sync'), $save)
+            ->assertOk()
+            ->assertJsonPath('data.total_points', 64)
+            ->assertJsonPath('stored', ['mind_challenge_runs' => ['run-a', 'run-b']]);
+        $this->postJson(route('game.sync'), $save)->assertOk()->assertJsonPath('data.total_points', 64);
+
+        expect(MindChallengeRun::query()->where('run_key', 'run-a')->sole())
+            ->student_id->toBe($student->id)
+            ->correct_count->toBe(3)
+            ->wrong_count->toBe(0)
+            ->played_at->toDateTimeString()->toBe('2026-11-24 09:30:00');
+    });
+
+    it('updates a run that was still being played, never lowering its counts', function () {
+        $student = User::factory()->student()->create();
+        Sanctum::actingAs($student);
+        $syncRun = fn (int $correct, int $wrong) => $this->postJson(route('game.sync'), [
+            ...gameSave($student),
+            'mindChallengeRuns' => [gameSaveMindRun('run-a', $correct, $wrong)],
+        ])->assertOk();
+
+        $syncRun(1, 0);
+        $syncRun(2, 1)->assertJsonPath('data.total_points', 7);
+        $syncRun(1, 0)->assertJsonPath('data.total_points', 7);
+
+        expect(MindChallengeRun::query()->sole())->correct_count->toBe(2)->wrong_count->toBe(1);
+    });
+
+    it('keeps the learner\'s total at zero when wrong answers outweigh everything else', function () {
+        $student = User::factory()->student()->create();
+        Sanctum::actingAs($student);
+
+        $this->postJson(route('game.sync'), [...gameSave($student), 'mindChallengeRuns' => [gameSaveMindRun('run-a', 0, 3)]])
+            ->assertOk()
+            ->assertJsonPath('data.total_points', 0);
+    });
+
+    it('rejects runs the game could not have produced', function (array $runs, string $field, string $message) {
+        $student = User::factory()->student()->create();
+        Sanctum::actingAs($student);
+
+        $this->postJson(route('game.sync'), [...gameSave($student), 'mindChallengeRuns' => $runs])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([$field => $message]);
+
+        expect(MindChallengeRun::query()->count())->toBe(0);
+    })->with([
+        'more correct answers than a run has questions' => [[gameSaveMindRun('run-a', 4, 0)], 'mindChallengeRuns.0.correctCount', 'The mind challenge correct answer count field must be between 0 and 3.'],
+        'the same run twice' => [[gameSaveMindRun('run-a', 1, 0), gameSaveMindRun('run-a', 2, 0)], 'mindChallengeRuns.0.runId', 'Each mind challenge run can appear only once in the save.'],
+    ]);
+});
 
 it('requires the save fields', function () {
     Sanctum::actingAs(User::factory()->student()->create());

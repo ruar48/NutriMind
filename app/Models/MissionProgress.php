@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Table('mission_progress')]
 #[Fillable(['mission_id', 'status', 'progress_percent', 'points_earned', 'started_at', 'completed_at', 'synced_at'])]
@@ -65,6 +66,16 @@ class MissionProgress extends Model
     public function student(): BelongsTo
     {
         return $this->belongsTo(User::class, 'student_id');
+    }
+
+    /**
+     * Get the learner's answers to the questions of the mission's checkpoints.
+     *
+     * @return HasMany<CheckpointAnswer, $this>
+     */
+    public function checkpointAnswers(): HasMany
+    {
+        return $this->hasMany(CheckpointAnswer::class);
     }
 
     /**
