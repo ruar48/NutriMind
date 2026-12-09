@@ -1,0 +1,3116 @@
+{
+    "G5-ENG-M1": {
+        "G5-ENG-M1-CP1": [
+            {
+                "id": "G5-ENG-M1-CP1-Q01",
+                "text": "Who is the main character in the story?",
+                "options": [
+                    "Mayor Luis",
+                    "Maya",
+                    "Lola Rosa",
+                    "Librarian Nela"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-ENG-M1-CP1-Q02",
+                "text": "Where was the Golden Lantern displayed before it went missing?",
+                "options": [
+                    "At the market",
+                    "In the garden",
+                    "At the town hall",
+                    "In the library"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-ENG-M1-CP1-Q03",
+                "text": "What problem begins the story?",
+                "options": [
+                    "The Golden Lantern is missing",
+                    "Maya loses her schoolbag",
+                    "The market is closed",
+                    "The library has no books"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-ENG-M1-CP1-Q04",
+                "text": "Which action best shows that Maya is helpful?",
+                "options": [
+                    "She watches the parade",
+                    "She visits the market for food",
+                    "She waits for someone else",
+                    "She volunteers to find the lantern"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-ENG-M1-CP1-Q05",
+                "text": "Why is finding the lantern important to the town?",
+                "options": [
+                    "It belongs to the school",
+                    "It will be used in the opening parade",
+                    "It is a prize for a quiz",
+                    "It lights the library every night"
+                ],
+                "correct": 1
+            }
+        ],
+        "G5-ENG-M1-CP2": [
+            {
+                "id": "G5-ENG-M1-CP2-Q01",
+                "text": "Who told Maya about a red ribbon near the Story Garden?",
+                "options": [
+                    "Librarian Nela",
+                    "Mayor Luis",
+                    "Vendor Lola Rosa",
+                    "A visiting tourist"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-ENG-M1-CP2-Q02",
+                "text": "What did Maya see beside the ribbon on the bench?",
+                "options": [
+                    "Muddy footprints",
+                    "A broken lantern",
+                    "A festival ticket",
+                    "A blue notebook"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-ENG-M1-CP2-Q03",
+                "text": "Which event happened immediately after Maya found the ribbon and footprints?",
+                "options": [
+                    "She thanked the mayor",
+                    "She started the parade",
+                    "She went home",
+                    "She followed the footprints to the library"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-ENG-M1-CP2-Q04",
+                "text": "The path was 'narrow, just wide enough for one person.' What does narrow mean?",
+                "options": [
+                    "Very long",
+                    "Not wide",
+                    "Slippery",
+                    "Full of plants"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-ENG-M1-CP2-Q05",
+                "text": "Before entering the library, what is Maya most likely to do next based on the footprints?",
+                "options": [
+                    "Look for more clues inside the library",
+                    "Stop looking for the lantern",
+                    "Go straight to the festival",
+                    "Ask everyone to leave town"
+                ],
+                "correct": 0
+            }
+        ],
+        "G5-ENG-M1-CP3": [
+            {
+                "id": "G5-ENG-M1-CP3-Q01",
+                "text": "Why did Librarian Nela move the Golden Lantern?",
+                "options": [
+                    "She wanted to keep it forever",
+                    "She planned to sell it",
+                    "She wanted to protect it from the storm",
+                    "She wanted to cancel the festival"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-ENG-M1-CP3-Q02",
+                "text": "How did Maya most likely feel when she learned where the lantern was?",
+                "options": [
+                    "Relieved",
+                    "Angry with the mayor",
+                    "Bored",
+                    "Jealous"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-ENG-M1-CP3-Q03",
+                "text": "What conclusion is best supported by the story?",
+                "options": [
+                    "The vendor took the lantern",
+                    "The lantern had been moved for safekeeping",
+                    "The lantern never existed",
+                    "Maya forgot the lantern at home"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-ENG-M1-CP3-Q04",
+                "text": "Which is the best summary of the whole story?",
+                "options": [
+                    "Maya enjoys the festival and buys a ribbon",
+                    "A storm destroys the village library",
+                    "Lola Rosa asks Maya to become a librarian",
+                    "Maya follows clues to find a lantern that was moved for safekeeping and returns it"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-ENG-M1-CP3-Q05",
+                "text": "What lesson is best supported by Maya’s actions?",
+                "options": [
+                    "People should avoid helping others",
+                    "Missing items are always stolen",
+                    "Investigating carefully helps solve problems",
+                    "Festivals should never be held during the rainy season"
+                ],
+                "correct": 2
+            }
+        ]
+    },
+    "G5-ENG-M2": {
+        "G5-ENG-M2-CP1": [
+            {
+                "id": "G5-ENG-M2-CP1-Q01",
+                "text": "Which pronoun in Anna’s words shows first-person point of view?",
+                "options": [
+                    "She",
+                    "They",
+                    "I",
+                    "Her"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-ENG-M2-CP1-Q02",
+                "text": "Which activity did Anna enjoy most?",
+                "options": [
+                    "The history museum",
+                    "The parade",
+                    "The library",
+                    "The river clean-up"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-ENG-M2-CP1-Q03",
+                "text": "Why did Ben enjoy the museum?",
+                "options": [
+                    "He learned about heroes",
+                    "He heard loud music",
+                    "He bought souvenirs",
+                    "He joined a race"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-ENG-M2-CP1-Q04",
+                "text": "What do Anna and Ben have in common?",
+                "options": [
+                    "Both dislike history",
+                    "Both are dancers",
+                    "Both prefer the museum",
+                    "Both attended the festival"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-ENG-M2-CP1-Q05",
+                "text": "Which sentence best summarizes the passage?",
+                "options": [
+                    "The festival had no parade",
+                    "Two friends attended the same festival but preferred different activities",
+                    "Anna stayed home",
+                    "Ben organized the festival"
+                ],
+                "correct": 1
+            }
+        ],
+        "G5-ENG-M2-CP2": [
+            {
+                "id": "G5-ENG-M2-CP2-Q01",
+                "text": "What type of text is Book A about the lost puppy?",
+                "options": [
+                    "Narrative",
+                    "Informational",
+                    "Persuasive",
+                    "Instructional recipe"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-ENG-M2-CP2-Q02",
+                "text": "What is the main purpose of Book B about rivers?",
+                "options": [
+                    "To entertain with characters",
+                    "To explain factual information",
+                    "To ask for donations",
+                    "To describe a festival"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-ENG-M2-CP2-Q03",
+                "text": "What does Book C want readers to do?",
+                "options": [
+                    "Leave litter by the river",
+                    "Visit a museum",
+                    "Help clean the river",
+                    "Buy a pet"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-ENG-M2-CP2-Q04",
+                "text": "Which phrase is a clear call to action?",
+                "options": [
+                    "“Rivers carry water”",
+                    "“A puppy followed its owner”",
+                    "“Higher land to lower areas”",
+                    "“Join our Saturday clean-up”"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-ENG-M2-CP2-Q05",
+                "text": "Which pairing is correct?",
+                "options": [
+                    "Book A—persuasive; Book C—narrative",
+                    "Book B—informational; Book C—persuasive",
+                    "Book A—informational; Book B—persuasive",
+                    "Book B—narrative; Book C—informational"
+                ],
+                "correct": 1
+            }
+        ],
+        "G5-ENG-M2-CP3": [
+            {
+                "id": "G5-ENG-M2-CP3-Q01",
+                "text": "Which sentence is a clear topic sentence for the paragraph?",
+                "options": [
+                    "Our class held a Community Day.",
+                    "Flowers are always red.",
+                    "The walkway was far away.",
+                    "Our town has a museum."
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-ENG-M2-CP3-Q02",
+                "text": "Which happened immediately after the garden was cleaned?",
+                "options": [
+                    "The teacher thanked everyone",
+                    "The class went to the market",
+                    "The class planted flowers",
+                    "The students left school"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-ENG-M2-CP3-Q03",
+                "text": "Which sentence uses correct subject–verb agreement?",
+                "options": [
+                    "The students plants flowers.",
+                    "The students plant flowers.",
+                    "The students planting flowers.",
+                    "The students is planting flowers."
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-ENG-M2-CP3-Q04",
+                "text": "Which sentence is complete?",
+                "options": [
+                    "After the community activity.",
+                    "Because we planted flowers.",
+                    "Beside the long walkway.",
+                    "Our teacher thanked everyone."
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-ENG-M2-CP3-Q05",
+                "text": "Which sentence gives the best ending for the paragraph?",
+                "options": [
+                    "The puppy was lost yesterday.",
+                    "The river carries water.",
+                    "Everyone felt proud of helping the school.",
+                    "Birds have feathers."
+                ],
+                "correct": 2
+            }
+        ]
+    },
+    "G5-ENG-M3": {
+        "G5-ENG-M3-CP1": [
+            {
+                "id": "G5-ENG-M3-CP1-Q01",
+                "text": "What is the shared topic of Sources A and B?",
+                "options": [
+                    "Different deserts",
+                    "The Philippine Eagle",
+                    "Ocean fish",
+                    "School festivals"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-ENG-M3-CP1-Q02",
+                "text": "Which statement is supported by Source A?",
+                "options": [
+                    "It is found only in the Philippines",
+                    "It lives only in deserts",
+                    "It eats only fish",
+                    "It is a type of fish"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-ENG-M3-CP1-Q03",
+                "text": "Which statement is NOT supported by Sources A and B?",
+                "options": [
+                    "It lives in Philippine forests",
+                    "It is a bird of prey",
+                    "It is endangered",
+                    "It lives only in deserts"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-ENG-M3-CP1-Q04",
+                "text": "Which source should be checked most carefully before being trusted?",
+                "options": [
+                    "A science reference",
+                    "An encyclopedia",
+                    "An anonymous note without evidence",
+                    "Two agreeing references"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-ENG-M3-CP1-Q05",
+                "text": "Which is the best summary of Sources A and B?",
+                "options": [
+                    "All birds are endangered",
+                    "The Philippine Eagle is a large endangered bird living in Philippine forests",
+                    "The bird is found only in deserts",
+                    "Every eagle eats fish"
+                ],
+                "correct": 1
+            }
+        ],
+        "G5-ENG-M3-CP2": [
+            {
+                "id": "G5-ENG-M3-CP2-Q01",
+                "text": "What did the group do first?",
+                "options": [
+                    "Shared their report",
+                    "Hiked to Eagle Hill",
+                    "Returned to camp",
+                    "Watched a festival"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-ENG-M3-CP2-Q02",
+                "text": "What happened immediately after the hike?",
+                "options": [
+                    "They observed birds and took notes",
+                    "They returned home",
+                    "They opened the museum",
+                    "They planted trees"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-ENG-M3-CP2-Q03",
+                "text": "Which title best fits Lina’s report?",
+                "options": [
+                    "A Festival Parade",
+                    "How to Bake Bread",
+                    "Observations from Eagle Hill",
+                    "The Lost Lantern"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-ENG-M3-CP2-Q04",
+                "text": "Which sentence reports a specific observation?",
+                "options": [
+                    "Birds are the best animals ever.",
+                    "Everyone must love birds.",
+                    "Our school is more exciting.",
+                    "We observed birds gathering near the trees."
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-ENG-M3-CP2-Q05",
+                "text": "Which is the best final step in preparing the report?",
+                "options": [
+                    "Ignore the notes",
+                    "Arrange findings clearly and share them",
+                    "Add facts not observed",
+                    "Remove all dates"
+                ],
+                "correct": 1
+            }
+        ],
+        "G5-ENG-M3-CP3": [
+            {
+                "id": "G5-ENG-M3-CP3-Q01",
+                "text": "What is the main purpose of the poster?",
+                "options": [
+                    "To tell a fantasy story",
+                    "To describe a volcano",
+                    "To encourage school cleanliness",
+                    "To announce a sports tournament"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-ENG-M3-CP3-Q02",
+                "text": "Who is the poster mainly intended for?",
+                "options": [
+                    "Only fishermen",
+                    "The school community",
+                    "Only museum visitors",
+                    "Only tourists"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-ENG-M3-CP3-Q03",
+                "text": "Which image best supports the poster?",
+                "options": [
+                    "A student sorting litter into bins",
+                    "A person painting a mountain",
+                    "An empty bookshelf",
+                    "A racing car"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-ENG-M3-CP3-Q04",
+                "text": "Which line is a call to action?",
+                "options": [
+                    "The poster uses green.",
+                    "Bins are often beside rooms.",
+                    "Children can read posters.",
+                    "Join the Friday Clean-Up Drive."
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-ENG-M3-CP3-Q05",
+                "text": "Which combination best communicates the message?",
+                "options": [
+                    "Tiny words with unrelated pictures",
+                    "No words and no symbols",
+                    "Clear short words with relevant recycling images",
+                    "Pictures of a different event"
+                ],
+                "correct": 2
+            }
+        ]
+    },
+    "G5-PEH-M1": {
+        "G5-PEH-M1-CP1": [
+            {
+                "id": "G5-PEH-M1-CP1-Q01",
+                "text": "A learner feels nervous before giving a report. Which is a healthy first step?",
+                "options": [
+                    "Shout at classmates",
+                    "Breathe slowly and review notes",
+                    "Skip every report",
+                    "Hide all materials"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-PEH-M1-CP1-Q02",
+                "text": "What is one possible sign of stress?",
+                "options": [
+                    "Faster heartbeat",
+                    "A change in eye color",
+                    "An extra finger",
+                    "A new shoe size"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-PEH-M1-CP1-Q03",
+                "text": "Which statement is assertive?",
+                "options": [
+                    "Do what I say or else",
+                    "I will never speak again",
+                    "Please stop; that is not kind",
+                    "Everyone deserves teasing"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-PEH-M1-CP1-Q04",
+                "text": "When should a learner seek a trusted adult's help?",
+                "options": [
+                    "Only after a reward",
+                    "Never",
+                    "Only during holidays",
+                    "When a situation feels unsafe or difficult to handle"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-PEH-M1-CP1-Q05",
+                "text": "Which action shows positive self-talk?",
+                "options": [
+                    "I always fail so I quit",
+                    "I can practice and improve",
+                    "Nobody should ask questions",
+                    "Mistakes mean I am bad"
+                ],
+                "correct": 1
+            }
+        ],
+        "G5-PEH-M1-CP2": [
+            {
+                "id": "G5-PEH-M1-CP2-Q01",
+                "text": "In a striking game, where is a useful place to send a ball?",
+                "options": [
+                    "Into a crowd of players",
+                    "Outside the play area",
+                    "Toward open space away from fielders",
+                    "At a classmate's face"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-PEH-M1-CP2-Q02",
+                "text": "Why is looking around before running important?",
+                "options": [
+                    "To notice teammates and avoid collisions",
+                    "To ignore boundaries",
+                    "To distract defenders",
+                    "To make rules unnecessary"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-PEH-M1-CP2-Q03",
+                "text": "Which skill helps a player change direction quickly?",
+                "options": [
+                    "Sleeping",
+                    "Reading silently",
+                    "Standing still",
+                    "Agility"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-PEH-M1-CP2-Q04",
+                "text": "A fielder sees a ball approaching. What should the fielder do?",
+                "options": [
+                    "Turn away and ignore it",
+                    "Move into a balanced ready position",
+                    "Push another player aside",
+                    "Leave the play area without reason"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-PEH-M1-CP2-Q05",
+                "text": "What shows sportsmanship?",
+                "options": [
+                    "Congratulating others and following rules",
+                    "Mocking someone who misses",
+                    "Refusing team instructions",
+                    "Arguing at every call"
+                ],
+                "correct": 0
+            }
+        ],
+        "G5-PEH-M1-CP3": [
+            {
+                "id": "G5-PEH-M1-CP3-Q01",
+                "text": "Someone repeatedly makes fun of a learner during games. What should a witness do?",
+                "options": [
+                    "Share the teasing online",
+                    "Cheer for the teasing",
+                    "Pretend nobody is affected",
+                    "Support the learner and tell a trusted adult"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-PEH-M1-CP3-Q02",
+                "text": "Which response sets a safe boundary?",
+                "options": [
+                    "I will hurt you back",
+                    "Please stop calling me that",
+                    "Everyone should laugh",
+                    "I will insult your family"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-PEH-M1-CP3-Q03",
+                "text": "A team is crowded on the left side of the field. Which tactic makes sense?",
+                "options": [
+                    "Run into another player",
+                    "Stop participating",
+                    "Move toward open space on the right",
+                    "Ignore the ball and rules"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-PEH-M1-CP3-Q04",
+                "text": "A teammate struggles to catch a ball. What should others do?",
+                "options": [
+                    "Encourage and offer a safe practice chance",
+                    "Mock the teammate",
+                    "Stop passing forever",
+                    "Throw the ball harder without warning"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-PEH-M1-CP3-Q05",
+                "text": "Which plan supports both well-being and active play?",
+                "options": [
+                    "Ignore feelings and play unsafely",
+                    "Quit every activity after an error",
+                    "Blame classmates and take risks",
+                    "Use respectful words, ask for help, and follow game safety rules"
+                ],
+                "correct": 3
+            }
+        ]
+    },
+    "G5-PEH-M2": {
+        "G5-PEH-M2-CP1": [
+            {
+                "id": "G5-PEH-M2-CP1-Q01",
+                "text": "Which statement about puberty is accurate?",
+                "options": [
+                    "Every child changes at the exact same time",
+                    "Puberty is an illness",
+                    "Puberty is normal and timing varies",
+                    "Only one group experiences it"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-PEH-M2-CP1-Q02",
+                "text": "What is a helpful hygiene habit during puberty?",
+                "options": [
+                    "Regular bathing and clean clothing",
+                    "Avoiding all bathing",
+                    "Sharing personal towels without cleaning",
+                    "Wearing dirty clothes repeatedly"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-PEH-M2-CP1-Q03",
+                "text": "A friend worries that they are growing later than classmates. What is kind advice?",
+                "options": [
+                    "You are definitely ill",
+                    "Everyone must grow identically",
+                    "Stop asking adults",
+                    "Growth timing differs; speak with a trusted adult if concerned"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-PEH-M2-CP1-Q04",
+                "text": "Which person may give reliable help about puberty questions?",
+                "options": [
+                    "An anonymous rumor account",
+                    "A parent, guardian, nurse or health professional",
+                    "A stranger selling a secret product",
+                    "Someone who mocks classmates"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-PEH-M2-CP1-Q05",
+                "text": "Why should classmates avoid teasing about body changes?",
+                "options": [
+                    "It makes lessons shorter",
+                    "It improves fitness",
+                    "It can harm feelings and respect",
+                    "It changes the rate of growth"
+                ],
+                "correct": 2
+            }
+        ],
+        "G5-PEH-M2-CP2": [
+            {
+                "id": "G5-PEH-M2-CP2-Q01",
+                "text": "Where should a player usually aim to challenge an opponent?",
+                "options": [
+                    "At the referee",
+                    "At spectators",
+                    "Outside the boundary on purpose",
+                    "At an open space inside the court"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-PEH-M2-CP2-Q02",
+                "text": "After sending the ball over the net, what should the player do?",
+                "options": [
+                    "Recover to a ready position",
+                    "Turn away from the play",
+                    "Push an opponent",
+                    "Sit in the middle of the court"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-PEH-M2-CP2-Q03",
+                "text": "Which movement skill helps maintain control while receiving a ball?",
+                "options": [
+                    "Shouting",
+                    "Turning away",
+                    "Balance",
+                    "Closing the eyes"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-PEH-M2-CP2-Q04",
+                "text": "What does good team communication sound like?",
+                "options": [
+                    "Silent guessing",
+                    "Calling who will receive the ball",
+                    "Blaming others loudly",
+                    "Telling everyone to quit"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-PEH-M2-CP2-Q05",
+                "text": "Which choice supports safe net/wall participation?",
+                "options": [
+                    "Running into another player",
+                    "Throwing equipment after an error",
+                    "Ignoring court lines",
+                    "Checking space and using controlled movements"
+                ],
+                "correct": 3
+            }
+        ],
+        "G5-PEH-M2-CP3": [
+            {
+                "id": "G5-PEH-M2-CP3-Q01",
+                "text": "A learner feels self-conscious about body changes. What is a helpful response?",
+                "options": [
+                    "Laugh about their appearance",
+                    "Respect privacy and offer support",
+                    "Share the concern as gossip",
+                    "Compare their body with everyone else's"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-PEH-M2-CP3-Q02",
+                "text": "What is a healthy habit after a sweaty activity?",
+                "options": [
+                    "Keep wet clothing on all day",
+                    "Refuse drinking water",
+                    "Skip handwashing when needed",
+                    "Wash and change into clean clothing"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-PEH-M2-CP3-Q03",
+                "text": "A game has students with different skill levels. Which rule is most inclusive?",
+                "options": [
+                    "Give everyone an appropriate chance to participate",
+                    "Let only experts touch the ball",
+                    "Mock all beginners",
+                    "Ignore accommodations"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-PEH-M2-CP3-Q04",
+                "text": "In a net/wall game, two teammates approach the same ball. What should help?",
+                "options": [
+                    "Moving without looking",
+                    "Pushing each other",
+                    "Calling clearly who will receive it",
+                    "Dropping all safety rules"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-PEH-M2-CP3-Q05",
+                "text": "What best combines health and PE learning?",
+                "options": [
+                    "Teasing others but winning the match",
+                    "Respecting growth differences and playing safely",
+                    "Avoiding rest and water",
+                    "Ignoring injuries"
+                ],
+                "correct": 1
+            }
+        ]
+    },
+    "G5-PEH-M3": {
+        "G5-PEH-M3-CP1": [
+            {
+                "id": "G5-PEH-M3-CP1-Q01",
+                "text": "A friend offers you medicine that was prescribed for another person. What should you do?",
+                "options": [
+                    "Take half a tablet",
+                    "Refuse it and tell a trusted adult",
+                    "Mix it with juice",
+                    "Save it for later"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-PEH-M3-CP1-Q02",
+                "text": "What is the safest source of medicine-use instructions for a child?",
+                "options": [
+                    "Rumors from friends",
+                    "Anonymous messages",
+                    "A responsible adult following a health professional's directions",
+                    "A random advertisement"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-PEH-M3-CP1-Q03",
+                "text": "Why should learners avoid tobacco?",
+                "options": [
+                    "It improves lung function",
+                    "It helps every sport",
+                    "It makes illness impossible",
+                    "It can harm health and cause dependence"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-PEH-M3-CP1-Q04",
+                "text": "You see broken glass on a playground path. What should you do?",
+                "options": [
+                    "Stay clear and inform the teacher or caretaker",
+                    "Touch the sharp edges",
+                    "Kick it toward others",
+                    "Pretend it is safe"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-PEH-M3-CP1-Q05",
+                "text": "Which medicine-related action is safe?",
+                "options": [
+                    "Borrowing a classmate's tablets",
+                    "Following instructions with a responsible adult",
+                    "Taking extra doses to improve quickly",
+                    "Using an unlabeled medicine"
+                ],
+                "correct": 1
+            }
+        ],
+        "G5-PEH-M3-CP2": [
+            {
+                "id": "G5-PEH-M3-CP2-Q01",
+                "text": "How many counts are in a three-beat pattern?",
+                "options": [
+                    "Two",
+                    "Four",
+                    "Three",
+                    "Five"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-PEH-M3-CP2-Q02",
+                "text": "Which is a low-level movement?",
+                "options": [
+                    "Reaching overhead",
+                    "Jumping as high as possible",
+                    "Standing tall on toes",
+                    "Crouching safely toward the floor"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-PEH-M3-CP2-Q03",
+                "text": "Why should a dancer keep enough personal space?",
+                "options": [
+                    "To reduce accidental collisions",
+                    "To stop all group activities",
+                    "To hide from the teacher",
+                    "To ignore formations"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-PEH-M3-CP2-Q04",
+                "text": "Which action helps stay with a musical beat?",
+                "options": [
+                    "Ignoring the count",
+                    "Listening and moving in time",
+                    "Moving at random speed only",
+                    "Pushing another dancer"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-PEH-M3-CP2-Q05",
+                "text": "If a learner loses the count, what is the best response?",
+                "options": [
+                    "Blame someone nearby",
+                    "Stop the whole group",
+                    "Rejoin safely at the next count",
+                    "Run across other dancers"
+                ],
+                "correct": 2
+            }
+        ],
+        "G5-PEH-M3-CP3": [
+            {
+                "id": "G5-PEH-M3-CP3-Q01",
+                "text": "Where should a person cross a road whenever possible?",
+                "options": [
+                    "Between parked vehicles",
+                    "At a marked pedestrian crossing when safe",
+                    "Around a blind bend",
+                    "In the middle of traffic"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-PEH-M3-CP3-Q02",
+                "text": "Before stepping onto the road, what should a pedestrian do?",
+                "options": [
+                    "Use a phone and walk quickly",
+                    "Follow a friend without checking",
+                    "Run without looking",
+                    "Stop and check traffic carefully"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-PEH-M3-CP3-Q03",
+                "text": "Why should learners warm up before vigorous movement?",
+                "options": [
+                    "To prepare body and muscles for activity",
+                    "To replace the main activity",
+                    "To make broken equipment safe",
+                    "To avoid all rest"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-PEH-M3-CP3-Q04",
+                "text": "What should a dancer do if they feel sharp pain?",
+                "options": [
+                    "Continue despite pain",
+                    "Hide the injury",
+                    "Stop and tell a teacher or coach",
+                    "Ask a friend to pull the painful area"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-PEH-M3-CP3-Q05",
+                "text": "A stage floor is slippery. What is the safest action?",
+                "options": [
+                    "Start dancing faster",
+                    "Report the hazard and wait until it is safe",
+                    "Ignore the wet area",
+                    "Challenge friends to slide"
+                ],
+                "correct": 1
+            }
+        ]
+    },
+    "G5-SCI-M1": {
+        "G5-SCI-M1-CP1": [
+            {
+                "id": "G5-SCI-M1-CP1-Q01",
+                "text": "Which statement best defines matter?",
+                "options": [
+                    "Anything that is colorful",
+                    "Anything that has mass and occupies space",
+                    "Only objects people can hold",
+                    "Only things that are living"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-SCI-M1-CP1-Q02",
+                "text": "Which is an example of a solid?",
+                "options": [
+                    "Cooking oil",
+                    "Water vapor",
+                    "Wooden block",
+                    "Air in a tire"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-SCI-M1-CP1-Q03",
+                "text": "What happens to the shape of clean water when it is poured from a glass into a bowl?",
+                "options": [
+                    "It takes the shape of the bowl",
+                    "It becomes solid immediately",
+                    "It always keeps the glass shape",
+                    "It loses all of its volume"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-SCI-M1-CP1-Q04",
+                "text": "Which description fits a gas in a closed container?",
+                "options": [
+                    "It keeps a fixed shape",
+                    "It always stays at the bottom",
+                    "It has a fixed shape and fixed volume",
+                    "It spreads to fill the available container"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-SCI-M1-CP1-Q05",
+                "text": "Why is the air inside a balloon considered matter?",
+                "options": [
+                    "It makes the balloon red",
+                    "It has mass and occupies space",
+                    "It is always hot",
+                    "It can be seen as a solid"
+                ],
+                "correct": 1
+            }
+        ],
+        "G5-SCI-M1-CP2": [
+            {
+                "id": "G5-SCI-M1-CP2-Q01",
+                "text": "What change occurs when an ice cube becomes liquid water?",
+                "options": [
+                    "Freezing",
+                    "Melting",
+                    "Condensation",
+                    "Deposition"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-SCI-M1-CP2-Q02",
+                "text": "What must water usually lose to freeze into ice?",
+                "options": [
+                    "Color",
+                    "Mass completely",
+                    "Heat energy",
+                    "Its container"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-SCI-M1-CP2-Q03",
+                "text": "Which tool is most suitable for measuring 80 mL of water?",
+                "options": [
+                    "Measuring cylinder",
+                    "Ruler",
+                    "Thermometer",
+                    "Magnifying glass"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-SCI-M1-CP2-Q04",
+                "text": "Which is an appropriate unit for the volume of water in a glass?",
+                "options": [
+                    "Kilograms",
+                    "Degrees Celsius",
+                    "Meters",
+                    "Milliliters"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-SCI-M1-CP2-Q05",
+                "text": "Two identical ice cubes are placed in different locations. To test the effect of sunlight on melting, what should be changed?",
+                "options": [
+                    "Both the ice size and container",
+                    "Whether the location has direct sunlight",
+                    "The starting ice amount and weather record",
+                    "The melting observation method"
+                ],
+                "correct": 1
+            }
+        ],
+        "G5-SCI-M1-CP3": [
+            {
+                "id": "G5-SCI-M1-CP3-Q01",
+                "text": "Which organism belongs in the plant group?",
+                "options": [
+                    "Tilapia",
+                    "Dog",
+                    "Mango tree",
+                    "Butterfly"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-SCI-M1-CP3-Q02",
+                "text": "Which structure mainly absorbs water from soil?",
+                "options": [
+                    "Flower",
+                    "Roots",
+                    "Fruit",
+                    "Petal"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-SCI-M1-CP3-Q03",
+                "text": "Which is a common adaptation that reduces water loss in many cacti?",
+                "options": [
+                    "Large thin leaves",
+                    "Roots floating in air",
+                    "Soft wet petals",
+                    "Spines instead of broad leaves"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-SCI-M1-CP3-Q04",
+                "text": "Which observation supports classifying a tilapia as an animal?",
+                "options": [
+                    "It swims and feeds on other organisms",
+                    "It makes food by photosynthesis",
+                    "It is rooted in the ground",
+                    "It has a woody trunk"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-SCI-M1-CP3-Q05",
+                "text": "Why do scientists classify organisms?",
+                "options": [
+                    "To change their color",
+                    "To make every organism identical",
+                    "To group organisms using shared characteristics",
+                    "To remove organisms from ecosystems"
+                ],
+                "correct": 2
+            }
+        ]
+    },
+    "G5-SCI-M2": {
+        "G5-SCI-M2-CP1": [
+            {
+                "id": "G5-SCI-M2-CP1-Q01",
+                "text": "In which part of the digestive system are most nutrients absorbed?",
+                "options": [
+                    "Mouth",
+                    "Esophagus",
+                    "Small intestine",
+                    "Large intestine"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-SCI-M2-CP1-Q02",
+                "text": "Which sequence correctly shows the path of swallowed food?",
+                "options": [
+                    "Mouth → esophagus → stomach",
+                    "Stomach → mouth → esophagus",
+                    "Lungs → stomach → mouth",
+                    "Mouth → windpipe → lungs"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-SCI-M2-CP1-Q03",
+                "text": "What is the main role of the lungs?",
+                "options": [
+                    "Produce food",
+                    "Digest carbohydrates",
+                    "Pump blood",
+                    "Allow exchange of oxygen and carbon dioxide"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-SCI-M2-CP1-Q04",
+                "text": "Which structure carries air toward the lungs?",
+                "options": [
+                    "Small intestine",
+                    "Windpipe (trachea)",
+                    "Stomach",
+                    "Large intestine"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-SCI-M2-CP1-Q05",
+                "text": "What is a main function of a reproductive system?",
+                "options": [
+                    "Producing offspring",
+                    "Breaking down food",
+                    "Pumping blood",
+                    "Filtering sunlight"
+                ],
+                "correct": 0
+            }
+        ],
+        "G5-SCI-M2-CP2": [
+            {
+                "id": "G5-SCI-M2-CP2-Q01",
+                "text": "Which stage comes after a frog egg hatches?",
+                "options": [
+                    "Adult frog",
+                    "Tadpole",
+                    "Seedling",
+                    "Cocoon"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-SCI-M2-CP2-Q02",
+                "text": "Which sequence represents a typical flowering plant life cycle?",
+                "options": [
+                    "Flower → adult tree → seedling",
+                    "Seedling → soil → rock",
+                    "Seed → seedling → mature flowering plant",
+                    "Root → animal → leaf"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-SCI-M2-CP2-Q03",
+                "text": "What is an example of an adaptation that helps many ducks swim?",
+                "options": [
+                    "Webbed feet",
+                    "Cactus spines",
+                    "Sharp thorns",
+                    "Dry scales"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-SCI-M2-CP2-Q04",
+                "text": "Why do plants produce seeds?",
+                "options": [
+                    "To measure wind",
+                    "To change into animals",
+                    "To eliminate sunlight",
+                    "To produce new plants"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-SCI-M2-CP2-Q05",
+                "text": "Which statement about life cycles is most accurate?",
+                "options": [
+                    "All animals start as eggs outside the body",
+                    "Life cycles include stages of growth and reproduction",
+                    "Every organism has exactly three stages",
+                    "No organism changes as it grows"
+                ],
+                "correct": 1
+            }
+        ],
+        "G5-SCI-M2-CP3": [
+            {
+                "id": "G5-SCI-M2-CP3-Q01",
+                "text": "A learner pushes a crate forward. Which force is being applied?",
+                "options": [
+                    "Magnetic force",
+                    "Gravitational attraction only",
+                    "Contact push",
+                    "Light energy"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-SCI-M2-CP3-Q02",
+                "text": "What usually happens to a sliding toy on rough sandpaper compared with smooth tile?",
+                "options": [
+                    "It experiences more friction",
+                    "It loses all gravity",
+                    "It experiences no contact",
+                    "It becomes weightless"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-SCI-M2-CP3-Q03",
+                "text": "Which force causes a dropped apple to fall toward the ground?",
+                "options": [
+                    "Static electricity",
+                    "Gravity",
+                    "Friction from air only",
+                    "Sound"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-SCI-M2-CP3-Q04",
+                "text": "To test how surface material affects travel distance, what should be kept the same?",
+                "options": [
+                    "The surface material",
+                    "The surface color",
+                    "The surface texture",
+                    "The starting push and toy cart"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-SCI-M2-CP3-Q05",
+                "text": "Why do shoes with textured soles often help prevent slipping?",
+                "options": [
+                    "They remove gravity",
+                    "They make floors disappear",
+                    "They can increase friction with the ground",
+                    "They stop all motion"
+                ],
+                "correct": 2
+            }
+        ]
+    },
+    "G5-SCI-M3": {
+        "G5-SCI-M3-CP1": [
+            {
+                "id": "G5-SCI-M3-CP1-Q01",
+                "text": "What happened when a rubbed plastic comb attracted tiny paper pieces?",
+                "options": [
+                    "The paper turned into metal",
+                    "The comb caused a static-electric effect",
+                    "Gravity disappeared",
+                    "The comb became liquid"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-SCI-M3-CP1-Q02",
+                "text": "What is required for a simple battery-powered light bulb to work?",
+                "options": [
+                    "An open circuit",
+                    "A wire that touches nothing",
+                    "A closed path from the power source through the bulb",
+                    "A plastic gap in the circuit"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-SCI-M3-CP1-Q03",
+                "text": "Which material usually conducts electric current well?",
+                "options": [
+                    "Copper wire",
+                    "Rubber band",
+                    "Dry wooden ruler",
+                    "Plastic spoon"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-SCI-M3-CP1-Q04",
+                "text": "Which material is suitable for covering a wire to help prevent accidental contact?",
+                "options": [
+                    "Bare copper",
+                    "Aluminum foil",
+                    "Iron nail",
+                    "Rubber"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-SCI-M3-CP1-Q05",
+                "text": "What creates the magnetic effect in a basic electromagnet?",
+                "options": [
+                    "A painted paper tube",
+                    "Electric current through a coil of wire",
+                    "Sunlight hitting plastic",
+                    "Water cooling a stone"
+                ],
+                "correct": 1
+            }
+        ],
+        "G5-SCI-M3-CP2": [
+            {
+                "id": "G5-SCI-M3-CP2-Q01",
+                "text": "Which process breaks rock into smaller pieces without necessarily moving them elsewhere?",
+                "options": [
+                    "Weathering",
+                    "Erosion",
+                    "Precipitation",
+                    "Freezing water into glass"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-SCI-M3-CP2-Q02",
+                "text": "What is erosion?",
+                "options": [
+                    "Turning gas into liquid",
+                    "Creating sunlight",
+                    "Moving soil or rock by water, wind or other agents",
+                    "Keeping soil permanently still"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-SCI-M3-CP2-Q03",
+                "text": "What is the name of the process when liquid water becomes water vapor?",
+                "options": [
+                    "Condensation",
+                    "Evaporation",
+                    "Precipitation",
+                    "Collection"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-SCI-M3-CP2-Q04",
+                "text": "How can planting grass help reduce erosion on a bare slope?",
+                "options": [
+                    "Leaves cause extra heavy rain",
+                    "Grass stops gravity",
+                    "Grass changes rocks into metal",
+                    "Roots help hold soil in place"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-SCI-M3-CP2-Q05",
+                "text": "Which process forms many cloud droplets as water vapor cools?",
+                "options": [
+                    "Condensation",
+                    "Erosion",
+                    "Melting sand",
+                    "Sedimentation only"
+                ],
+                "correct": 0
+            }
+        ],
+        "G5-SCI-M3-CP3": [
+            {
+                "id": "G5-SCI-M3-CP3-Q01",
+                "text": "Which source is most appropriate for official tropical cyclone warnings in the Philippines?",
+                "options": [
+                    "A random game comment",
+                    "PAGASA advisories",
+                    "An undated poster",
+                    "A fictional storybook"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G5-SCI-M3-CP3-Q02",
+                "text": "When a severe storm warning affects the community, which response is safest?",
+                "options": [
+                    "Ignore local alerts",
+                    "Stand under tall isolated trees",
+                    "Follow official warnings and family emergency plans",
+                    "Swim in a flooded street"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G5-SCI-M3-CP3-Q03",
+                "text": "Which movement of Earth causes day and night?",
+                "options": [
+                    "Rotation on its axis",
+                    "The Moon rotating around Earth",
+                    "Earth stopping in space",
+                    "Water evaporating"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G5-SCI-M3-CP3-Q04",
+                "text": "Which object is at the center of our solar system?",
+                "options": [
+                    "Earth",
+                    "Moon",
+                    "Jupiter",
+                    "Sun"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G5-SCI-M3-CP3-Q05",
+                "text": "Why does the Moon appear to have changing phases when viewed from Earth?",
+                "options": [
+                    "It produces different amounts of sunlight",
+                    "We see different portions of its sunlit half",
+                    "It regularly changes into other planets",
+                    "Clouds permanently cover its surface"
+                ],
+                "correct": 1
+            }
+        ]
+    },
+    "G6-ENG-M1": {
+        "G6-ENG-M1-CP1": [
+            {
+                "id": "G6-ENG-M1-CP1-Q01",
+                "text": "Who found the old map during the reading fair?",
+                "options": [
+                    "Guide Mira",
+                    "Lian",
+                    "The mayor",
+                    "Lian’s grandmother"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-ENG-M1-CP1-Q02",
+                "text": "Where did Lian find the map?",
+                "options": [
+                    "Beneath a bench",
+                    "At the beach",
+                    "Inside a bus",
+                    "Near a mountain cave"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-ENG-M1-CP1-Q03",
+                "text": "Which part of the story refers to an earlier time?",
+                "options": [
+                    "The reading fair begins",
+                    "Guide Mira notices a leaf",
+                    "Lian holds the map",
+                    "Lian remembers her grandmother’s story from years ago"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-ENG-M1-CP1-Q04",
+                "text": "Why does Lian investigate the map?",
+                "options": [
+                    "She wants to cancel the fair",
+                    "She is collecting empty boxes",
+                    "She wants to find the book mentioned by her grandmother",
+                    "She is looking for a lost pet"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-ENG-M1-CP1-Q05",
+                "text": "Which detail is most likely an important clue?",
+                "options": [
+                    "The shape of the bench",
+                    "The leaf symbol on the map",
+                    "The color of Lian’s shoes",
+                    "The weather at lunchtime"
+                ],
+                "correct": 1
+            }
+        ],
+        "G6-ENG-M1-CP2": [
+            {
+                "id": "G6-ENG-M1-CP2-Q01",
+                "text": "Which event happened immediately before Lian asked Guide Mira for help?",
+                "options": [
+                    "She found the book",
+                    "She presented at the fair",
+                    "She remembered her grandmother’s story",
+                    "She inspected the plaque"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-ENG-M1-CP2-Q02",
+                "text": "Where did the plaque direct Lian?",
+                "options": [
+                    "To the Word Library",
+                    "To the sea",
+                    "To a stadium",
+                    "To a farm"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-ENG-M1-CP2-Q03",
+                "text": "Which event happened last?",
+                "options": [
+                    "The reading fair was announced",
+                    "The map was found",
+                    "The plaque was inspected",
+                    "Lian presented the book’s history"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-ENG-M1-CP2-Q04",
+                "text": "Why was the town-hall plaque important?",
+                "options": [
+                    "It was colorful",
+                    "It gave the next location clue",
+                    "It was locked away",
+                    "It showed a food menu"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-ENG-M1-CP2-Q05",
+                "text": "In the sentence “The library was a sea of stories,” what does the phrase suggest?",
+                "options": [
+                    "The library was flooded",
+                    "The library had no books",
+                    "The library held many stories",
+                    "The library was beside the ocean"
+                ],
+                "correct": 2
+            }
+        ],
+        "G6-ENG-M1-CP3": [
+            {
+                "id": "G6-ENG-M1-CP3-Q01",
+                "text": "What did the protected book contain?",
+                "options": [
+                    "Recipes from the school canteen",
+                    "Stories of families helping during floods",
+                    "Maps of distant oceans",
+                    "Only blank pages"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-ENG-M1-CP3-Q02",
+                "text": "Why did Lian’s grandmother value the book?",
+                "options": [
+                    "She wanted to sell it",
+                    "She wanted the fair cancelled",
+                    "She wanted Lian to keep a secret forever",
+                    "She wanted the community stories remembered"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-ENG-M1-CP3-Q03",
+                "text": "What is the best evidence that the book mattered to the community?",
+                "options": [
+                    "It recorded families helping during floods",
+                    "It had a colorful cover",
+                    "It was stored on a high shelf",
+                    "It was old"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-ENG-M1-CP3-Q04",
+                "text": "Which conclusion follows from the passage?",
+                "options": [
+                    "The map was never useful",
+                    "The town hall was closed",
+                    "Lian used clues to preserve and share local history",
+                    "The reading fair had no visitors"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-ENG-M1-CP3-Q05",
+                "text": "Which is the best summary?",
+                "options": [
+                    "A map was bright and colorful",
+                    "Lian followed clues to a book of community stories and shared its importance",
+                    "Many schools have libraries",
+                    "A storm stopped a parade"
+                ],
+                "correct": 1
+            }
+        ]
+    },
+    "G6-ENG-M2": {
+        "G6-ENG-M2-CP1": [
+            {
+                "id": "G6-ENG-M2-CP1-Q01",
+                "text": "What is the main goal of Poster A?",
+                "options": [
+                    "To entertain with a fairy tale",
+                    "To explain how a river forms",
+                    "To encourage people to join a clean-up",
+                    "To sell a bicycle"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-ENG-M2-CP1-Q02",
+                "text": "Which statement provides a checkable detail?",
+                "options": [
+                    "The river is the prettiest place",
+                    "Volunteers collected 25 bags of litter last month",
+                    "Everybody loves cleaning",
+                    "The clean-up is the best event"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-ENG-M2-CP1-Q03",
+                "text": "Which sentence is the clearest call to action?",
+                "options": [
+                    "Join the Saturday clean-up",
+                    "The river is beside town",
+                    "Rivers contain water",
+                    "This poster is green"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-ENG-M2-CP1-Q04",
+                "text": "Which statement expresses an opinion?",
+                "options": [
+                    "The record lists 25 bags",
+                    "The clean-up happened last month",
+                    "The river runs through town",
+                    "The clean-up is the best activity of all"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-ENG-M2-CP1-Q05",
+                "text": "What evidence would best support that volunteers collected 25 bags?",
+                "options": [
+                    "A random joke",
+                    "A drawing of a bird",
+                    "A dated clean-up record",
+                    "An unrelated advertisement"
+                ],
+                "correct": 2
+            }
+        ],
+        "G6-ENG-M2-CP2": [
+            {
+                "id": "G6-ENG-M2-CP2-Q01",
+                "text": "Which technique is used in “All your classmates are buying this notebook”?",
+                "options": [
+                    "Testimonial",
+                    "Bandwagon",
+                    "Plain folks",
+                    "Comparison of statistics"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-ENG-M2-CP2-Q02",
+                "text": "Which technique uses a teacher’s endorsement?",
+                "options": [
+                    "Testimonial",
+                    "Bandwagon",
+                    "Plain folks",
+                    "Definition"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-ENG-M2-CP2-Q03",
+                "text": "Which message uses a plain-folks appeal?",
+                "options": [
+                    "The notebook has 80 pages",
+                    "The book weighs 200 grams",
+                    "The store opens at eight",
+                    "I am an ordinary learner who uses this notebook"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-ENG-M2-CP2-Q04",
+                "text": "Why should a reader check an endorsement?",
+                "options": [
+                    "All endorsements are false",
+                    "Endorsements have no audience",
+                    "An endorsement may not be enough evidence of a claim",
+                    "A named person cannot speak"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-ENG-M2-CP2-Q05",
+                "text": "Which evidence is strongest for comparing notebook durability?",
+                "options": [
+                    "A slogan saying “everyone agrees”",
+                    "A fair test comparing notebooks under the same conditions",
+                    "A celebrity picture",
+                    "A bright product color"
+                ],
+                "correct": 1
+            }
+        ],
+        "G6-ENG-M2-CP3": [
+            {
+                "id": "G6-ENG-M2-CP3-Q01",
+                "text": "What is the main claim in the campaign draft?",
+                "options": [
+                    "Rivers cannot be cleaned",
+                    "Littering is imaginary",
+                    "More waste bins should be installed near the river",
+                    "All roads should close"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-ENG-M2-CP3-Q02",
+                "text": "Which detail supports the claim?",
+                "options": [
+                    "A local audit found littering near entrances",
+                    "A child likes blue bins",
+                    "The river has fish",
+                    "Some people own umbrellas"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-ENG-M2-CP3-Q03",
+                "text": "Why is “Only foolish people disagree” a weak argument?",
+                "options": [
+                    "It names a date",
+                    "It insults people instead of giving evidence",
+                    "It uses a complete sentence",
+                    "It mentions agreement"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-ENG-M2-CP3-Q04",
+                "text": "Which revision is most respectful?",
+                "options": [
+                    "Anyone who disagrees is silly",
+                    "Every resident must be punished",
+                    "Do not ask questions",
+                    "Let us discuss how bins could help keep the river clean"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-ENG-M2-CP3-Q05",
+                "text": "What would improve the campaign most?",
+                "options": [
+                    "Add unrelated music",
+                    "Remove the audit",
+                    "Cite the audit clearly and explain how bins may help",
+                    "Use only large decorative letters"
+                ],
+                "correct": 2
+            }
+        ]
+    },
+    "G6-ENG-M3": {
+        "G6-ENG-M3-CP1": [
+            {
+                "id": "G6-ENG-M3-CP1-Q01",
+                "text": "How many learners answered the survey?",
+                "options": [
+                    "24",
+                    "30",
+                    "40",
+                    "50"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-ENG-M3-CP1-Q02",
+                "text": "How many supported a shaded reading space?",
+                "options": [
+                    "30",
+                    "24",
+                    "10",
+                    "40"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-ENG-M3-CP1-Q03",
+                "text": "Which statement is supported by the survey?",
+                "options": [
+                    "Every learner wants a shaded space",
+                    "No learner wants to read",
+                    "All learners prefer weekends",
+                    "Most surveyed learners supported a shaded reading space"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-ENG-M3-CP1-Q04",
+                "text": "Which survey question is least leading?",
+                "options": [
+                    "You agree our wonderful reading corner is perfect, right?",
+                    "Would you use a shaded reading corner at school?",
+                    "Don’t you dislike reading indoors?",
+                    "Why do you hate boring books?"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-ENG-M3-CP1-Q05",
+                "text": "Which claim would need extra evidence?",
+                "options": [
+                    "40 students answered",
+                    "30 supported shade",
+                    "All students in the school want the same thing",
+                    "24 prefer after-class sessions"
+                ],
+                "correct": 2
+            }
+        ],
+        "G6-ENG-M3-CP2": [
+            {
+                "id": "G6-ENG-M3-CP2-Q01",
+                "text": "Which sentence states the central claim?",
+                "options": [
+                    "Our school should create a shaded reading corner",
+                    "Thirty learners joined the survey",
+                    "Some benches are wooden",
+                    "The survey was on Monday"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-ENG-M3-CP2-Q02",
+                "text": "Which sentence gives numerical evidence?",
+                "options": [
+                    "Reading is always fun",
+                    "Thirty out of forty surveyed learners supported it",
+                    "Everyone likes benches",
+                    "Books are colorful"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-ENG-M3-CP2-Q03",
+                "text": "Which order is clearest for the persuasive paragraph?",
+                "options": [
+                    "Example → unrelated joke → title",
+                    "Opinion → insult → image",
+                    "Evidence → surprise ending → greeting",
+                    "Claim → evidence → explanation → recommendation"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-ENG-M3-CP2-Q04",
+                "text": "Which statement is too strong for the given evidence?",
+                "options": [
+                    "Many surveyed learners support the proposal",
+                    "Some surveyed learners have different preferences",
+                    "Every student at school supports the proposal",
+                    "A reading corner could be considered"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-ENG-M3-CP2-Q05",
+                "text": "What is the best closing sentence?",
+                "options": [
+                    "Yesterday the sky was cloudy",
+                    "Please consider trying the shaded reading corner and collecting feedback",
+                    "All other school projects must stop",
+                    "The canteen sells rice"
+                ],
+                "correct": 1
+            }
+        ],
+        "G6-ENG-M3-CP3": [
+            {
+                "id": "G6-ENG-M3-CP3-Q01",
+                "text": "What is the flyer asking people to support?",
+                "options": [
+                    "A new sports tournament",
+                    "A shaded reading corner",
+                    "A town parade",
+                    "A shopping sale"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-ENG-M3-CP3-Q02",
+                "text": "Which image best fits the flyer?",
+                "options": [
+                    "A racing car",
+                    "A volcano",
+                    "A book beside a shaded bench",
+                    "A broken traffic light"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-ENG-M3-CP3-Q03",
+                "text": "Which sentence reports the survey accurately?",
+                "options": [
+                    "30 of 40 surveyed learners supported the idea",
+                    "All schoolchildren supported the idea",
+                    "Only one learner was asked",
+                    "Nobody wanted a reading corner"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-ENG-M3-CP3-Q04",
+                "text": "Who should the flyer address?",
+                "options": [
+                    "Only university scientists",
+                    "Only distant tourists",
+                    "Only online shop owners",
+                    "Students, teachers and the school community"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-ENG-M3-CP3-Q05",
+                "text": "Which design choice makes the message clearest?",
+                "options": [
+                    "Very tiny text and unrelated icons",
+                    "A readable heading, brief facts and matching visuals",
+                    "Many unrelated animations",
+                    "No explanation of the survey"
+                ],
+                "correct": 1
+            }
+        ]
+    },
+    "G6-PEH-M1": {
+        "G6-PEH-M1-CP1": [
+            {
+                "id": "G6-PEH-M1-CP1-Q01",
+                "text": "Which habit can support both physical and emotional wellness?",
+                "options": [
+                    "Getting enough rest",
+                    "Staying awake every night",
+                    "Avoiding all activity",
+                    "Hiding serious concerns"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-PEH-M1-CP1-Q02",
+                "text": "Which example shows social well-being?",
+                "options": [
+                    "Counting steps alone",
+                    "Measuring shoe length",
+                    "Maintaining respectful friendships",
+                    "Choosing a favorite color"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-PEH-M1-CP1-Q03",
+                "text": "A student feels overwhelmed by schoolwork. What is a constructive response?",
+                "options": [
+                    "Keep problems secret",
+                    "Organize tasks and seek appropriate support",
+                    "Blame a classmate",
+                    "Stop attending every class"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-PEH-M1-CP1-Q04",
+                "text": "Why is wellness described as interconnected?",
+                "options": [
+                    "Each part never changes",
+                    "Only exercise matters",
+                    "Friendships have no influence",
+                    "One habit may affect several dimensions"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-PEH-M1-CP1-Q05",
+                "text": "Which is a realistic goal for a healthier routine?",
+                "options": [
+                    "Move regularly and keep a consistent sleep schedule",
+                    "Never rest between activities",
+                    "Skip meals to play more",
+                    "Do one intense workout and never repeat"
+                ],
+                "correct": 0
+            }
+        ],
+        "G6-PEH-M1-CP2": [
+            {
+                "id": "G6-PEH-M1-CP2-Q01",
+                "text": "What is a main goal in a target game?",
+                "options": [
+                    "Hide every piece of equipment",
+                    "Reach a designated target accurately",
+                    "Run without direction",
+                    "Push opponents"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-PEH-M1-CP2-Q02",
+                "text": "In an invasion game, why is moving into open space useful?",
+                "options": [
+                    "It makes teamwork unnecessary",
+                    "It guarantees a win",
+                    "It prevents passing",
+                    "It creates a possible passing option"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-PEH-M1-CP2-Q03",
+                "text": "What should a defender watch during play?",
+                "options": [
+                    "Ball, player positions and safe space",
+                    "Only the scoreboard",
+                    "Only the spectators",
+                    "Only the weather forecast"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-PEH-M1-CP2-Q04",
+                "text": "Which action shows safe game strategy?",
+                "options": [
+                    "Body-check another player",
+                    "Ignore team signals",
+                    "Communicate before receiving a pass",
+                    "Run into crowded space on purpose"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-PEH-M1-CP2-Q05",
+                "text": "Which skill especially supports an accurate throw?",
+                "options": [
+                    "Speed without control",
+                    "Coordination",
+                    "Closing the eyes",
+                    "Random movement"
+                ],
+                "correct": 1
+            }
+        ],
+        "G6-PEH-M1-CP3": [
+            {
+                "id": "G6-PEH-M1-CP3-Q01",
+                "text": "Which habit should accompany regular physical activity?",
+                "options": [
+                    "Avoiding all water",
+                    "Skipping sleep",
+                    "Adequate rest and hydration",
+                    "Playing through any injury"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-PEH-M1-CP3-Q02",
+                "text": "A classmate is repeatedly left out of games. What should the team do?",
+                "options": [
+                    "Offer an appropriate role and encourage participation",
+                    "Continue excluding them",
+                    "Mock their skills",
+                    "Ignore the teacher's directions"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-PEH-M1-CP3-Q03",
+                "text": "A teammate is open near the goal. Which choice may support the play?",
+                "options": [
+                    "Throw toward the busiest defender",
+                    "Close your eyes while passing",
+                    "Abandon the rules",
+                    "Make a controlled pass when safe"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-PEH-M1-CP3-Q04",
+                "text": "When a player becomes exhausted, what is a safe response?",
+                "options": [
+                    "Ignore the warning signs",
+                    "Take an appropriate break and tell an adult if unwell",
+                    "Increase effort regardless of symptoms",
+                    "Hide discomfort"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-PEH-M1-CP3-Q05",
+                "text": "Which plan addresses physical and social wellness?",
+                "options": [
+                    "Exercise alone while insulting peers",
+                    "Avoid movement and friends",
+                    "Join inclusive active games with appropriate rest",
+                    "Make everyone use the same skill level"
+                ],
+                "correct": 2
+            }
+        ]
+    },
+    "G6-PEH-M2": {
+        "G6-PEH-M2-CP1": [
+            {
+                "id": "G6-PEH-M2-CP1-Q01",
+                "text": "A learner has a sensitive health question. Who is an appropriate source?",
+                "options": [
+                    "An anonymous rumor account",
+                    "A person selling secret cures",
+                    "A trusted adult or qualified health professional",
+                    "Any stranger in a game chat"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-PEH-M2-CP1-Q02",
+                "text": "Why are personal boundaries important?",
+                "options": [
+                    "They help protect dignity and safety",
+                    "They make bullying acceptable",
+                    "They replace all communication",
+                    "They stop healthy friendships"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-PEH-M2-CP1-Q03",
+                "text": "A classmate spreads false information about puberty. What is a reasonable response?",
+                "options": [
+                    "Repeat it for fun",
+                    "Shame the classmate",
+                    "Ignore all health education",
+                    "Check trusted health information and avoid spreading rumors"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-PEH-M2-CP1-Q04",
+                "text": "What is one helpful role of a trusted family member?",
+                "options": [
+                    "Forcing someone to share private details publicly",
+                    "Offering support and factual guidance",
+                    "Encouraging risky decisions",
+                    "Mocking changes in development"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-PEH-M2-CP1-Q05",
+                "text": "Which action best supports responsible adolescent decisions?",
+                "options": [
+                    "Following pressure without thinking",
+                    "Sharing private photos as proof",
+                    "Considering consequences and seeking reliable guidance",
+                    "Believing every viral claim"
+                ],
+                "correct": 2
+            }
+        ],
+        "G6-PEH-M2-CP2": [
+            {
+                "id": "G6-PEH-M2-CP2-Q01",
+                "text": "When fielders crowd one side, where could a striker send the ball?",
+                "options": [
+                    "Toward clear space on the opposite side",
+                    "Directly at a person's face",
+                    "Beyond a forbidden boundary",
+                    "Anywhere with no regard for rules"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-PEH-M2-CP2-Q02",
+                "text": "Which is a useful defensive position in a net/wall game?",
+                "options": [
+                    "Facing away from play",
+                    "Standing outside the court always",
+                    "Blocking a teammate's sight",
+                    "Staying ready to cover reachable open space"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-PEH-M2-CP2-Q03",
+                "text": "After a controlled return, what should a player do?",
+                "options": [
+                    "Celebrate before watching the play",
+                    "Recover a balanced position",
+                    "Drop all equipment",
+                    "Cross into the opponent's area"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-PEH-M2-CP2-Q04",
+                "text": "Why should teammates call for a ball?",
+                "options": [
+                    "To confuse opponents intentionally",
+                    "To replace learning the rules",
+                    "To reduce confusion over who receives it",
+                    "To blame a teammate"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-PEH-M2-CP2-Q05",
+                "text": "Which statement shows good sportsmanship?",
+                "options": [
+                    "Following rules and respecting opponents",
+                    "Mocking mistakes",
+                    "Intentionally unsafe play",
+                    "Refusing to rotate roles"
+                ],
+                "correct": 0
+            }
+        ],
+        "G6-PEH-M2-CP3": [
+            {
+                "id": "G6-PEH-M2-CP3-Q01",
+                "text": "A student is pressured to share a private health concern in a group chat. What is safest?",
+                "options": [
+                    "Share it immediately",
+                    "Ignore all help forever",
+                    "Ask classmates to vote on it",
+                    "Keep privacy and talk with a trusted adult privately"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-PEH-M2-CP3-Q02",
+                "text": "A friend claims a viral video is always correct about health. What should you do?",
+                "options": [
+                    "Trust view counts only",
+                    "Compare its claims with reliable health guidance",
+                    "Share it without checking",
+                    "Assume all experts are wrong"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-PEH-M2-CP3-Q03",
+                "text": "In a striking game, what should influence the shot choice?",
+                "options": [
+                    "The color of the uniform only",
+                    "The loudest spectator",
+                    "Open legal space and defender positions",
+                    "The brand of the ball"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-PEH-M2-CP3-Q04",
+                "text": "In a net/wall match, what is an effective response to a short return?",
+                "options": [
+                    "Move safely toward the ball and make a controlled return",
+                    "Ignore the ball",
+                    "Enter the opponent's court illegally",
+                    "Push the partner aside"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-PEH-M2-CP3-Q05",
+                "text": "Which pair shows responsible decisions in both settings?",
+                "options": [
+                    "Spread rumors and ignore boundaries",
+                    "Break rules to win",
+                    "Stay silent when threatened and play unsafely",
+                    "Seek reliable guidance and follow safe game rules"
+                ],
+                "correct": 3
+            }
+        ]
+    },
+    "G6-PEH-M3": {
+        "G6-PEH-M3-CP1": [
+            {
+                "id": "G6-PEH-M3-CP1-Q01",
+                "text": "Which habit helps reduce the spread of many infections?",
+                "options": [
+                    "Sharing used tissues",
+                    "Washing hands properly",
+                    "Drinking untreated water",
+                    "Ignoring hygiene"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-PEH-M3-CP1-Q02",
+                "text": "Why is safe drinking water important?",
+                "options": [
+                    "It changes every virus into air",
+                    "It replaces every medicine",
+                    "It guarantees nobody gets sick",
+                    "It helps prevent some waterborne illnesses"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-PEH-M3-CP1-Q03",
+                "text": "What does One Health emphasize?",
+                "options": [
+                    "Connections among people, animals and the environment",
+                    "Only human hospitals",
+                    "Only pet grooming",
+                    "Only sports equipment"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-PEH-M3-CP1-Q04",
+                "text": "Which is a reliable source for vaccine questions?",
+                "options": [
+                    "An unverified chain message",
+                    "A rumor from a game lobby",
+                    "A health professional or official public-health guidance",
+                    "A random product seller"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-PEH-M3-CP1-Q05",
+                "text": "A classmate returns after an illness. What is respectful behavior?",
+                "options": [
+                    "Shame the classmate",
+                    "Follow school health guidance and treat them kindly",
+                    "Spread gossip",
+                    "Exclude them forever"
+                ],
+                "correct": 1
+            }
+        ],
+        "G6-PEH-M3-CP2": [
+            {
+                "id": "G6-PEH-M3-CP2-Q01",
+                "text": "Which activity is an example of active transportation?",
+                "options": [
+                    "Walking to a nearby safe destination",
+                    "Riding in a parked car",
+                    "Watching a video about running",
+                    "Sitting during the whole trip"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-PEH-M3-CP2-Q02",
+                "text": "Before an outdoor activity, what should a leader check?",
+                "options": [
+                    "Only the team color",
+                    "Only the score",
+                    "Weather, route and safety conditions",
+                    "Only the music volume"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-PEH-M3-CP2-Q03",
+                "text": "What does following a rhythmic count help develop?",
+                "options": [
+                    "Vehicle speed",
+                    "Coordination and timing",
+                    "Loudness only",
+                    "Food preparation"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-PEH-M3-CP2-Q04",
+                "text": "Which action respects the environment during a walk?",
+                "options": [
+                    "Throwing litter into a stream",
+                    "Pulling plants without reason",
+                    "Leaving rubbish on the trail",
+                    "Using bins and staying on safe marked paths"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-PEH-M3-CP2-Q05",
+                "text": "Which leader action best protects participants?",
+                "options": [
+                    "Demonstrating moves clearly and checking safe spacing",
+                    "Forcing painful movements",
+                    "Ignoring fatigue",
+                    "Blocking emergency exits"
+                ],
+                "correct": 0
+            }
+        ],
+        "G6-PEH-M3-CP3": [
+            {
+                "id": "G6-PEH-M3-CP3-Q01",
+                "text": "A school notices that handwashing supplies are missing. What is a useful response?",
+                "options": [
+                    "Ignore the problem",
+                    "Replace handwashing with gossip",
+                    "Report the shortage and improve access to supplies",
+                    "Stop all learning permanently"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-PEH-M3-CP3-Q02",
+                "text": "Why should community health decisions use evidence?",
+                "options": [
+                    "Popularity always proves health claims",
+                    "Evidence helps compare whether an action is appropriate",
+                    "All rumors are equally correct",
+                    "Evidence makes sanitation unnecessary"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-PEH-M3-CP3-Q03",
+                "text": "Which group of actions reflects One Health?",
+                "options": [
+                    "Caring only for human fitness and ignoring waste",
+                    "Feeding animals without cleaning shared spaces",
+                    "Removing all trees from a park",
+                    "Safe waste management, responsible animal care and clean shared spaces"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-PEH-M3-CP3-Q04",
+                "text": "A group plans a walking event in very hot weather. What is a safer choice?",
+                "options": [
+                    "Adjust timing, offer water and observe participants",
+                    "Ignore heat advice",
+                    "Force everyone to sprint",
+                    "Keep no safe rest location"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-PEH-M3-CP3-Q05",
+                "text": "Which project combines health and PE most effectively?",
+                "options": [
+                    "Remove sanitation signs and cancel safe exercise",
+                    "Encourage littering during exercise",
+                    "Organize a supervised clean-up and safe community walk",
+                    "Share rumors about illness"
+                ],
+                "correct": 2
+            }
+        ]
+    },
+    "G6-SCI-M1": {
+        "G6-SCI-M1-CP1": [
+            {
+                "id": "G6-SCI-M1-CP1-Q01",
+                "text": "Which example is mainly a physical change?",
+                "options": [
+                    "Iron rusting",
+                    "Wood burning",
+                    "Ice melting",
+                    "Milk souring"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-SCI-M1-CP1-Q02",
+                "text": "Which observation strongly indicates a new substance formed?",
+                "options": [
+                    "Paper being folded",
+                    "An iron nail developing rust",
+                    "Ice breaking into smaller pieces",
+                    "Water being poured into a bowl"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-SCI-M1-CP1-Q03",
+                "text": "Which mixture is usually uniform after stirring until all the salt dissolves?",
+                "options": [
+                    "Sand with stones",
+                    "Cereal with raisins",
+                    "Oil with water",
+                    "Salt dissolved in water"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-SCI-M1-CP1-Q04",
+                "text": "Which mixture is non-uniform?",
+                "options": [
+                    "Rice mixed with pebbles",
+                    "Clear salt solution",
+                    "Filtered sugar solution",
+                    "Clean air"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-SCI-M1-CP1-Q05",
+                "text": "Which flow best represents freezing?",
+                "options": [
+                    "Solid water → gas by warming",
+                    "Gas → liquid by heating",
+                    "Liquid water → ice by cooling",
+                    "Ice → vapor by cooling"
+                ],
+                "correct": 2
+            }
+        ],
+        "G6-SCI-M1-CP2": [
+            {
+                "id": "G6-SCI-M1-CP2-Q01",
+                "text": "Which method is best for separating sand from water?",
+                "options": [
+                    "Filtration",
+                    "Freezing",
+                    "Magnetizing water",
+                    "Melting"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-SCI-M1-CP2-Q02",
+                "text": "How can pebbles be separated from fine sand?",
+                "options": [
+                    "Condensation",
+                    "Evaporation of sand",
+                    "Sieving",
+                    "Heating to boiling"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-SCI-M1-CP2-Q03",
+                "text": "Which method can recover dissolved salt from saltwater?",
+                "options": [
+                    "Filtering dissolved salt through cloth",
+                    "Evaporating the water",
+                    "Using a sieve for the solution",
+                    "Collecting the salt with a magnet"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-SCI-M1-CP2-Q04",
+                "text": "A student tests sugar dissolving in warm and cool water. Which should be kept the same?",
+                "options": [
+                    "The water temperature",
+                    "The final time result",
+                    "The number of students watching",
+                    "The amount of sugar and volume of water"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-SCI-M1-CP2-Q05",
+                "text": "Why should scientific experiments be repeated?",
+                "options": [
+                    "To make the answer always the same",
+                    "To replace observations with guesses",
+                    "To check whether results are consistent",
+                    "To avoid recording data"
+                ],
+                "correct": 2
+            }
+        ],
+        "G6-SCI-M1-CP3": [
+            {
+                "id": "G6-SCI-M1-CP3-Q01",
+                "text": "What is the main job of the heart in the circulatory system?",
+                "options": [
+                    "Pump blood through the body",
+                    "Digest food in the stomach",
+                    "Carry air into the lungs directly",
+                    "Make sunlight into sugar"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-SCI-M1-CP3-Q02",
+                "text": "Which substance is transported by blood to body cells?",
+                "options": [
+                    "Sand",
+                    "Rock fragments",
+                    "Oxygen",
+                    "Sunlight"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-SCI-M1-CP3-Q03",
+                "text": "What is one way a plant can reproduce without a seed?",
+                "options": [
+                    "Producing stones",
+                    "Growing from a stem cutting",
+                    "Turning into an animal",
+                    "Burning a leaf"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-SCI-M1-CP3-Q04",
+                "text": "What should stay the same when comparing two plant-growing methods fairly?",
+                "options": [
+                    "The growing method being tested",
+                    "The hypothesis wording only",
+                    "The label colors on pots",
+                    "Soil, water and light conditions"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-SCI-M1-CP3-Q05",
+                "text": "Which evidence would best show that a cutting developed into a new plant?",
+                "options": [
+                    "The old stem became dry immediately",
+                    "No change was observed",
+                    "It formed roots and new leaves",
+                    "The pot changed color"
+                ],
+                "correct": 2
+            }
+        ]
+    },
+    "G6-SCI-M2": {
+        "G6-SCI-M2-CP1": [
+            {
+                "id": "G6-SCI-M2-CP1-Q01",
+                "text": "Which organism is a producer in a grassland food chain?",
+                "options": [
+                    "Grass",
+                    "Frog",
+                    "Snake",
+                    "Mushroom"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-SCI-M2-CP1-Q02",
+                "text": "What do arrows usually show in a food chain?",
+                "options": [
+                    "Where the animals live",
+                    "The age of the organisms",
+                    "The direction energy moves from food to consumer",
+                    "The direction wind blows"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-SCI-M2-CP1-Q03",
+                "text": "Which organism helps break down dead plants and animals?",
+                "options": [
+                    "Eagle",
+                    "Mushroom fungus",
+                    "Deer",
+                    "Butterfly"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-SCI-M2-CP1-Q04",
+                "text": "A vulture eats the remains of a dead animal. What role is it showing?",
+                "options": [
+                    "Producer",
+                    "Abiotic factor",
+                    "Plant pollinator",
+                    "Scavenger"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-SCI-M2-CP1-Q05",
+                "text": "If frogs decrease in a grasshopper–frog food chain, what may initially happen to grasshoppers?",
+                "options": [
+                    "They may increase because fewer frogs eat them",
+                    "They must disappear immediately",
+                    "They turn into producers",
+                    "They stop needing food"
+                ],
+                "correct": 0
+            }
+        ],
+        "G6-SCI-M2-CP2": [
+            {
+                "id": "G6-SCI-M2-CP2-Q01",
+                "text": "Which is an abiotic factor in a pond ecosystem?",
+                "options": [
+                    "Fish",
+                    "Algae",
+                    "Water temperature",
+                    "Frog"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-SCI-M2-CP2-Q02",
+                "text": "Which is a biotic factor?",
+                "options": [
+                    "Sunlight",
+                    "Water lily",
+                    "Rocks",
+                    "Rainfall"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-SCI-M2-CP2-Q03",
+                "text": "What is competition in an ecosystem?",
+                "options": [
+                    "Organisms using the same limited resource",
+                    "An animal becoming a rock",
+                    "Rain evaporating from a pond",
+                    "Water moving downhill"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-SCI-M2-CP2-Q04",
+                "text": "Which example shows predation?",
+                "options": [
+                    "Two plants needing sunlight",
+                    "A stone warmed by the Sun",
+                    "Rain falling in a forest",
+                    "A snake capturing a mouse"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-SCI-M2-CP2-Q05",
+                "text": "A pond has fewer fish than last month. What should students do before claiming pollution caused it?",
+                "options": [
+                    "Assume pollution without testing",
+                    "Ignore the change",
+                    "Collect evidence about water conditions and other possible causes",
+                    "Remove all plants immediately"
+                ],
+                "correct": 2
+            }
+        ],
+        "G6-SCI-M2-CP3": [
+            {
+                "id": "G6-SCI-M2-CP3-Q01",
+                "text": "Which simple machine is a sloping surface used to raise a box?",
+                "options": [
+                    "Lever",
+                    "Pulley",
+                    "Wedge",
+                    "Inclined plane"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-SCI-M2-CP3-Q02",
+                "text": "What can a lever help a person do?",
+                "options": [
+                    "Eliminate all work",
+                    "Change the force needed to move a load",
+                    "Remove gravity",
+                    "Create energy from nothing"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-SCI-M2-CP3-Q03",
+                "text": "In a fair test of lever-arm length, what should be kept the same?",
+                "options": [
+                    "The load being lifted",
+                    "The lever-arm length being tested",
+                    "All results written down",
+                    "The final measured effort"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-SCI-M2-CP3-Q04",
+                "text": "What is mainly transferred outward by ripples on a water surface?",
+                "options": [
+                    "Whole buckets of water",
+                    "Rocks from the bottom",
+                    "Energy",
+                    "The container"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-SCI-M2-CP3-Q05",
+                "text": "A student sees small floating leaves bob up and down as ripples pass. What is the best conclusion?",
+                "options": [
+                    "All pond water flows outward with the ripples",
+                    "Water is turning into gas",
+                    "The leaves are being pulled by a magnet",
+                    "The disturbance moves while the leaves mainly oscillate"
+                ],
+                "correct": 3
+            }
+        ]
+    },
+    "G6-SCI-M3": {
+        "G6-SCI-M3-CP1": [
+            {
+                "id": "G6-SCI-M3-CP1-Q01",
+                "text": "Which description fits a transverse wave on a rope?",
+                "options": [
+                    "The rope moves up and down while the wave travels along it",
+                    "The rope becomes rigid",
+                    "The rope travels entirely from one end to the other",
+                    "The rope disappears as the wave moves"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-SCI-M3-CP1-Q02",
+                "text": "In a longitudinal wave, particles of the medium move mainly how?",
+                "options": [
+                    "Only upward",
+                    "Perpendicular to travel direction",
+                    "Parallel to travel direction",
+                    "In permanent circles only"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-SCI-M3-CP1-Q03",
+                "text": "Sound normally travels through air as what kind of wave?",
+                "options": [
+                    "Pure light wave",
+                    "Longitudinal pressure wave",
+                    "Transverse rope wave",
+                    "Magnetic field wave only"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-SCI-M3-CP1-Q04",
+                "text": "When sound frequency increases, what generally happens to its pitch?",
+                "options": [
+                    "It gets lower",
+                    "It loses all energy",
+                    "It stops instantly",
+                    "It gets higher"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-SCI-M3-CP1-Q05",
+                "text": "With comparable conditions, a larger sound-wave amplitude usually means a sound is perceived as what?",
+                "options": [
+                    "Louder",
+                    "Higher in pitch automatically",
+                    "Faster in all materials",
+                    "Silent"
+                ],
+                "correct": 0
+            }
+        ],
+        "G6-SCI-M3-CP2": [
+            {
+                "id": "G6-SCI-M3-CP2-Q01",
+                "text": "What is molten rock called after it reaches Earth’s surface?",
+                "options": [
+                    "Lava",
+                    "Granite only",
+                    "Soil",
+                    "Steam"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-SCI-M3-CP2-Q02",
+                "text": "Which hazard can spread fine particles through the air during an eruption?",
+                "options": [
+                    "Moonlight",
+                    "Sandcastle formation",
+                    "Volcanic ashfall",
+                    "Ocean tides"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-SCI-M3-CP2-Q03",
+                "text": "Which agency provides official Philippine volcano monitoring bulletins?",
+                "options": [
+                    "PAGASA for volcano alert levels",
+                    "PHIVOLCS",
+                    "Library council",
+                    "National museum shop"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-SCI-M3-CP2-Q04",
+                "text": "When authorities order evacuation for your location, what is the best response?",
+                "options": [
+                    "Stay to photograph the crater",
+                    "Visit a restricted area",
+                    "Wait until ash covers the roof",
+                    "Follow the evacuation instructions promptly"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-SCI-M3-CP2-Q05",
+                "text": "Which action is appropriate when volcanic ash is falling and authorities advise staying indoors?",
+                "options": [
+                    "Keep windows and doors closed where appropriate",
+                    "Run outside to collect ash without protection",
+                    "Drink collected ashwater",
+                    "Approach the volcano to see more clearly"
+                ],
+                "correct": 0
+            }
+        ],
+        "G6-SCI-M3-CP3": [
+            {
+                "id": "G6-SCI-M3-CP3-Q01",
+                "text": "What causes the daily cycle of day and night on Earth?",
+                "options": [
+                    "The Moon making its own light",
+                    "Earth rotating on its axis",
+                    "Clouds orbiting the Sun",
+                    "Earth stopping in its orbit"
+                ],
+                "correct": 1
+            },
+            {
+                "id": "G6-SCI-M3-CP3-Q02",
+                "text": "Which motion describes Earth traveling around the Sun?",
+                "options": [
+                    "Condensation",
+                    "Rotation only",
+                    "Revolution",
+                    "Erosion"
+                ],
+                "correct": 2
+            },
+            {
+                "id": "G6-SCI-M3-CP3-Q03",
+                "text": "Which statement best describes seasons commonly discussed in the Philippines?",
+                "options": [
+                    "Wet and dry seasons are strongly influenced by regional weather and monsoons",
+                    "Philippine weather never changes",
+                    "Seasons happen only because Earth is closer to the Sun",
+                    "There is no rainfall during the wet season"
+                ],
+                "correct": 0
+            },
+            {
+                "id": "G6-SCI-M3-CP3-Q04",
+                "text": "What is a constellation?",
+                "options": [
+                    "A group of planets inside Earth",
+                    "A cloud that causes typhoons",
+                    "A single star changing its color daily",
+                    "A recognizable apparent pattern of stars in the sky"
+                ],
+                "correct": 3
+            },
+            {
+                "id": "G6-SCI-M3-CP3-Q05",
+                "text": "Why should students study Indigenous knowledge about star patterns respectfully?",
+                "options": [
+                    "It replaces all scientific observations",
+                    "It has cultural value and records generations of sky observations",
+                    "It proves every star is the same distance away",
+                    "It means planets are not real"
+                ],
+                "correct": 1
+            }
+        ]
+    }
+}

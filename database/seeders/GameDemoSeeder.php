@@ -36,7 +36,10 @@ use Illuminate\Support\Facades\DB;
  *
  * Run it after the normal seed: `php artisan db:seed --class=GameDemoSeeder`. It is safe to run again: missions,
  * rewards, learners and quizzes are updated in place, and the two demo learners start over with no progress,
- * attempts, rewards or game sign-ins, so every demo starts from the same state.
+ * mind challenge runs, attempts, rewards or game sign-ins, so every demo starts from the same state.
+ *
+ * To give the other learners game progress (checkpoint answers, mind challenge runs) for the teacher pages and the
+ * leaderboard, run GameProgressSeeder afterwards.
  */
 class GameDemoSeeder extends Seeder
 {
@@ -208,6 +211,7 @@ class GameDemoSeeder extends Seeder
         $profile->forceFill(['total_points' => 0, 'level' => 1, 'last_active_at' => null, 'last_synced_at' => null])->save();
 
         $student->missionProgress()->delete();
+        $student->mindChallengeRuns()->delete();
         $student->activityProgress()->delete();
         $student->quizAttempts()->delete();
         $student->rewards()->detach();

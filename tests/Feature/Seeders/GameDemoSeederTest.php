@@ -4,6 +4,7 @@ use App\Enums\GradeLevel;
 use App\Enums\QuizStatus;
 use App\Enums\RewardType;
 use App\Models\Classroom;
+use App\Models\MindChallengeRun;
 use App\Models\Mission;
 use App\Models\MissionProgress;
 use App\Models\Quiz;
@@ -77,6 +78,7 @@ it('can run again without duplicates and resets the demo learners\' progress', f
 
     $student = User::query()->where('username', 'gamedemo6')->sole();
     MissionProgress::factory()->for($student, 'student')->create();
+    MindChallengeRun::factory()->for($student, 'student')->create();
     $student->rewards()->attach(Reward::query()->first(), ['awarded_at' => now()]);
     $student->studentProfile->forceFill(['total_points' => 900])->save();
 
@@ -87,6 +89,7 @@ it('can run again without duplicates and resets the demo learners\' progress', f
         ->and(User::query()->where('username', 'gamedemo6')->count())->toBe(1)
         ->and(Quiz::query()->where('title', sprintf(GameDemoSeeder::QUIZ_TITLE, 6))->sole()->questions()->count())->toBe(5)
         ->and($student->missionProgress()->count())->toBe(0)
+        ->and($student->mindChallengeRuns()->count())->toBe(0)
         ->and($student->rewards()->count())->toBe(0)
         ->and($student->studentProfile->refresh()->total_points)->toBe(0);
 });
