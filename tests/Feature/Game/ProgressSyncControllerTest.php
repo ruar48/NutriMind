@@ -253,9 +253,9 @@ describe('mind challenge runs', function () {
 
         $this->postJson(route('game.sync'), $save)
             ->assertOk()
-            ->assertJsonPath('data.total_points', 64)
+            ->assertJsonPath('data.total_points', 66)
             ->assertJsonPath('stored', ['mind_challenge_runs' => ['run-a', 'run-b']]);
-        $this->postJson(route('game.sync'), $save)->assertOk()->assertJsonPath('data.total_points', 64);
+        $this->postJson(route('game.sync'), $save)->assertOk()->assertJsonPath('data.total_points', 66);
 
         expect(MindChallengeRun::query()->where('run_key', 'run-a')->sole())
             ->student_id->toBe($student->id)
@@ -273,8 +273,8 @@ describe('mind challenge runs', function () {
         ])->assertOk();
 
         $syncRun(1, 0);
-        $syncRun(2, 1)->assertJsonPath('data.total_points', 7);
-        $syncRun(1, 0)->assertJsonPath('data.total_points', 7);
+        $syncRun(2, 1)->assertJsonPath('data.total_points', 8);
+        $syncRun(1, 0)->assertJsonPath('data.total_points', 8);
 
         expect(MindChallengeRun::query()->sole())->correct_count->toBe(2)->wrong_count->toBe(1);
     });

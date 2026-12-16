@@ -64,7 +64,7 @@ it('gives learners of game-world classrooms consistent game progress, answers an
         $runs = $student->mindChallengeRuns()->get();
         $expected = max(0, 100
             + (int) $student->missionProgress()->sum('points_earned')
-            + (int) $runs->sum(fn (MindChallengeRun $run): int => $run->correct_count * 5 - $run->wrong_count * 3));
+            + (int) $runs->sum(fn (MindChallengeRun $run): int => $run->correct_count * 5 - $run->wrong_count * 2));
 
         expect($runs->every(fn (MindChallengeRun $run): bool => $run->correct_count + $run->wrong_count === 3))->toBeTrue()
             ->and($student->studentProfile->refresh())

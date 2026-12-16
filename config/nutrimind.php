@@ -86,7 +86,7 @@ return [
         'mind_challenge' => [
             'questions_per_run' => 3,
             'points_per_correct' => 5,
-            'points_per_wrong' => 3,
+            'points_per_wrong' => 2,
             'max_runs_per_sync' => 1000,
         ],
 
