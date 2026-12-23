@@ -1,6 +1,6 @@
 @php
     $isEditing = $module->exists;
-    $quarterOptions = [1 => '1st Quarter', 2 => '2nd Quarter', 3 => '3rd Quarter', 4 => '4th Quarter'];
+    $quarterOptions = [1 => 'Term 1', 2 => 'Term 2', 3 => 'Term 3'];
 @endphp
 
 <x-layouts.app :title="$isEditing ? 'Edit '.$module->title : 'New learning module'">
@@ -17,7 +17,7 @@
 
     @if ($isPrefilled)
         <x-alert variant="info" title="Prefilled from lesson alignment" data-animate>
-            The subject, grade, quarter and competency come from the teachers’ lesson plans. Check them, then name the module.
+            The subject, grade, term and competency come from the teachers’ lesson plans. Check them, then name the module.
         </x-alert>
     @endif
 
@@ -31,7 +31,7 @@
             <x-form.input name="title" label="Title" :value="$module->title" maxlength="150" placeholder="e.g. Go, Grow and Glow Foods" required class="col-span-full" />
             <x-form.select name="subject_id" label="Subject" :options="$subjectOptions" :value="$module->subject_id" placeholder="Choose a subject" required />
             <x-form.select name="grade_level" label="Grade level" :options="\App\Enums\GradeLevel::options()" :value="$module->grade_level" placeholder="Choose a grade" required />
-            <x-form.select name="quarter" label="Quarter" :options="$quarterOptions" :value="$module->quarter" placeholder="No quarter" optional />
+            <x-form.select name="quarter" label="Term" :options="$quarterOptions" :value="$module->quarter" placeholder="No term" optional />
             <x-form.input name="world_name" label="Game world" :value="$module->world_name" maxlength="100" prefix-icon="map" placeholder="e.g. Veggie Valley" optional />
             <x-form.textarea name="description" label="Description" :value="$module->description" :max-length="2000" rows="4" optional class="col-span-full" />
         </x-form.section>
@@ -49,7 +49,7 @@
         </x-form.section>
 
         <x-form.section title="In the game" description="Where the module sits on the map and whether learners can play it." columns="2">
-            <x-form.input name="sort_order" type="number" label="Display order" :value="$module->sort_order" min="0" max="999" hint="Lower numbers come first within the grade and quarter." required />
+            <x-form.input name="sort_order" type="number" label="Display order" :value="$module->sort_order" min="0" max="999" hint="Lower numbers come first within the grade and term." required />
             <div class="col-span-full">
                 <x-form.toggle name="is_published" label="Published" description="Learners can play the module’s published activities. Turn this off to prepare it as a draft." :checked="(bool) $module->is_published" unchecked-value="0" />
             </div>

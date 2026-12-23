@@ -199,7 +199,7 @@ class FeedbackSeeder extends Seeder
                     ':quiz' => $quiz->title,
                     ':score' => $this->percentText($percentage),
                     ':previous' => $previousPercentage === null ? '' : $this->percentText($previousPercentage),
-                    ':topic' => $module['topic'] ?? 'this quarter\'s lessons',
+                    ':topic' => $module['topic'] ?? 'this term\'s lessons',
                     ':world' => $module['world'] ?? 'NutriMind',
                 ],
             ];

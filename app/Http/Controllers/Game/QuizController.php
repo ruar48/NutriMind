@@ -24,7 +24,7 @@ class QuizController extends Controller
 
         $quizzes = Quiz::query()
             ->availableTo($student)
-            ->with(['subject', 'classrooms' => fn (BelongsToMany $classrooms) => Quiz::constrainToOpenAssignments($classrooms->getQuery(), $student)])
+            ->with(['subject', 'academicTerm', 'classrooms' => fn (BelongsToMany $classrooms) => Quiz::constrainToOpenAssignments($classrooms->getQuery(), $student)])
             ->withCount($this->counts($student))
             ->latest('published_at')
             ->latest('id')
@@ -42,7 +42,7 @@ class QuizController extends Controller
         /** @var User $student */
         $student = $request->user();
 
-        $gameQuiz->load(['subject', 'questions'])
+        $gameQuiz->load(['subject', 'academicTerm', 'questions'])
             ->loadCount($this->counts($student))
             ->setRelation('classrooms', $gameQuiz->classroomsOpenTo($student)->get());
 

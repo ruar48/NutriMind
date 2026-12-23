@@ -44,8 +44,8 @@ final class LessonPlanCatalog
                 'Plan a healthy merienda for a week.',
                 'Prepare for the Hydration Heroes quiz.',
             ], align: false),
-            self::plan('santos', 'HEALTH', 5, 2, 12, null, 'Quarter 2 Review and Remediation', [
-                'Review the competencies of the Second Quarter.',
+            self::plan('santos', 'HEALTH', 5, 2, 12, null, 'Term 2 Review and Remediation', [
+                'Review the competencies of Term 2.',
                 'Give remediation activities to learners who need support.',
                 'Prepare learners for the summative test.',
             ], 'Group learners by their NutriMind performance band for the remediation activities.', align: false),

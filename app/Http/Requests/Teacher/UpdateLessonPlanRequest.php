@@ -10,7 +10,7 @@ use Illuminate\Validation\Rules\Exists;
 
 /**
  * Validates an edited lesson plan: the same rules as a new one, except that the plan may keep its current
- * subject (deactivated since), quarter (of an earlier school year) and module (unpublished since).
+ * subject (deactivated since), term (of an earlier school year) and module (unpublished since).
  */
 class UpdateLessonPlanRequest extends StoreLessonPlanRequest
 {
@@ -25,7 +25,7 @@ class UpdateLessonPlanRequest extends StoreLessonPlanRequest
     }
 
     /**
-     * Get the rule the quarter must pass: a term of the active school year or the plan's current term.
+     * Get the rule the term must pass: a term of the active school year or the plan's current term.
      */
     protected function termRule(): Exists
     {

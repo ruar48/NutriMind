@@ -45,7 +45,7 @@
                     method="PUT"
                     :danger="false"
                     :title="'Make '.$schoolYear->name.' the active school year?'"
-                    message="The current active year stops being active. Teachers open new classrooms in this year, and the quarter that covers today becomes current."
+                    message="The current active year stops being active. Teachers open new classrooms in this year, and the term that covers today becomes current."
                     confirm="Make active"
                     button="Make active"
                     button-variant="secondary"
@@ -58,7 +58,7 @@
                 <x-confirm-dialog
                     :action="route('admin.school-years.destroy', $schoolYear)"
                     :title="'Delete '.$schoolYear->name.'?'"
-                    :message="'The school year and its '.trans_choice(':count quarter|:count quarters', $schoolYear->terms->count()).' are removed. Quizzes and lesson plans linked to those quarters lose the link. This cannot be undone.'"
+                    :message="'The school year and its '.trans_choice(':count term|:count terms', $schoolYear->terms->count()).' are removed. Quizzes and lesson plans linked to those terms lose the link. This cannot be undone.'"
                     confirm="Delete school year"
                     button="Delete"
                     button-variant="ghost"
@@ -69,7 +69,7 @@
     </x-page-header>
 
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <x-stat-card label="Quarters" :value="number_format($schoolYear->terms->count())" icon="layers" color="grape" :hint="$currentTerm ? $currentTerm->name.' is current' : 'No current quarter'" data-animate style="--stagger: 1" />
+        <x-stat-card label="Terms" :value="number_format($schoolYear->terms->count())" icon="layers" color="grape" :hint="$currentTerm ? $currentTerm->name.' is current' : 'No current term'" data-animate style="--stagger: 1" />
         <x-stat-card label="Classrooms" :value="number_format($schoolYear->classrooms_count)" icon="school" color="leaf" :hint="$archivedClassrooms > 0 ? number_format($archivedClassrooms).' archived' : null" data-animate style="--stagger: 2" />
         <x-stat-card label="Learners enrolled" :value="number_format($learnersCount)" icon="users" color="sky" hint="In this year's classrooms" data-animate style="--stagger: 3" />
         <x-stat-card label="Length" :value="number_format($totalDays).' days'" icon="calendar-days" color="carrot" :hint="$calendarHint" data-animate style="--stagger: 4" />
@@ -77,17 +77,17 @@
 
     <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <x-section
-            title="Quarters"
-            description="In sequence order. Only a quarter of the active school year can be the current quarter."
+            title="Terms"
+            description="In sequence order. Only a term of the active school year can be the current term."
             icon="layers"
             color="grape"
             class="xl:col-span-2"
         >
             <x-slot:actions>
                 @if ($canAddTerm)
-                    <x-button size="sm" icon="plus" :href="route('admin.school-years.terms.create', $schoolYear)">Add quarter</x-button>
+                    <x-button size="sm" icon="plus" :href="route('admin.school-years.terms.create', $schoolYear)">Add term</x-button>
                 @else
-                    <x-button size="sm" icon="plus" disabled>Add quarter</x-button>
+                    <x-button size="sm" icon="plus" disabled>Add term</x-button>
                 @endif
             </x-slot:actions>
 
@@ -96,12 +96,12 @@
                     variant="dashed"
                     compact
                     icon="layers"
-                    title="No quarters yet"
-                    description="Add quarters one by one, or split the school year into four quarters automatically."
+                    title="No terms yet"
+                    description="Add terms one by one, or split the school year into academic terms automatically."
                 >
                     <x-slot:actions>
-                        <x-button size="sm" icon="plus" :href="route('admin.school-years.terms.create', $schoolYear)">Add quarter</x-button>
-                        <x-button size="sm" variant="secondary" icon="layout-grid" :href="route('admin.school-years.edit', [$schoolYear, 'quarters' => 1])">Split into 4 quarters</x-button>
+                        <x-button size="sm" icon="plus" :href="route('admin.school-years.terms.create', $schoolYear)">Add term</x-button>
+                        <x-button size="sm" variant="secondary" icon="layout-grid" :href="route('admin.school-years.edit', [$schoolYear, 'quarters' => 1])">Split into academic terms</x-button>
                     </x-slot:actions>
                 </x-empty-state>
             @else
@@ -109,8 +109,8 @@
                     <x-setup.term-timeline :school-year="$schoolYear" />
 
                     @unless ($schoolYear->is_active)
-                        <x-alert variant="info" title="Activate this school year to choose its current quarter">
-                            The current quarter is picked automatically when the year becomes active (the one that covers today).
+                        <x-alert variant="info" title="Activate this school year to choose its current term">
+                            The current term is picked automatically when the year becomes active (the one that covers today).
                         </x-alert>
                     @endunless
 
@@ -135,7 +135,7 @@
                                     <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
                                         <x-setup.term-status :term="$term" size="sm" />
                                         <span class="text-ink-700 dark:text-ink-200"><x-setup.date-range :from="$term->starts_on" :to="$term->ends_on" /></span>
-                                        <span class="text-xs text-ink-500 dark:text-ink-400">Quarter {{ $term->sequence }} · {{ rtrim(rtrim(number_format($termWeeks, 1), '0'), '.') }} weeks</span>
+                                        <span class="text-xs text-ink-500 dark:text-ink-400">Term {{ $term->sequence }} · {{ rtrim(rtrim(number_format($termWeeks, 1), '0'), '.') }} weeks</span>
                                     </div>
                                     <p class="text-xs text-ink-500 dark:text-ink-400">
                                         {{ trans_choice(':count quiz|:count quizzes', $term->quizzes_count) }} · {{ trans_choice(':count lesson plan|:count lesson plans', $term->lesson_plans_count) }}
@@ -146,8 +146,8 @@
                                                 :action="route('admin.terms.activation.update', $term)"
                                                 method="PUT"
                                                 :danger="false"
-                                                :title="'Make '.$term->name.' the current quarter?'"
-                                                message="Teachers and parents see it as the current quarter, and new quizzes and lesson plans default to it."
+                                                :title="'Make '.$term->name.' the current term?'"
+                                                message="Teachers and parents see it as the current term, and new quizzes and lesson plans default to it."
                                                 confirm="Set as current"
                                                 button="Set as current"
                                                 button-variant="soft"
@@ -160,9 +160,9 @@
                                                 :action="route('admin.terms.destroy', $term)"
                                                 :title="'Delete '.$term->name.'?'"
                                                 :message="($term->quizzes_count + $term->lesson_plans_count) > 0
-                                                    ? 'Its '.trans_choice(':count quiz|:count quizzes', $term->quizzes_count).' and '.trans_choice(':count lesson plan|:count lesson plans', $term->lesson_plans_count).' stay, without a quarter. This cannot be undone.'
-                                                    : 'The quarter is removed. This cannot be undone.'"
-                                                confirm="Delete quarter"
+                                                    ? 'Its '.trans_choice(':count quiz|:count quizzes', $term->quizzes_count).' and '.trans_choice(':count lesson plan|:count lesson plans', $term->lesson_plans_count).' stay, without a term. This cannot be undone.'
+                                                    : 'The term is removed. This cannot be undone.'"
+                                                confirm="Delete term"
                                                 button="Delete"
                                                 button-variant="ghost"
                                             />

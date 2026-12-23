@@ -2,6 +2,7 @@
 
 use App\Enums\ProgressStatus;
 use App\Models\CheckpointAnswer;
+use App\Models\Classroom;
 use App\Models\MindChallengeRun;
 use App\Models\Mission;
 use App\Models\MissionProgress;
@@ -56,6 +57,26 @@ function gameSaveMission(string $missionId, array $correctCounts, bool $finalCha
         'writtenResponses' => [['stepId' => 'S1', 'text' => 'I eat vegetables.']],
     ];
 }
+
+it('shows a newly synced mission in the admin and teacher progress updates', function () {
+    $classroom = Classroom::factory()->create();
+    $student = User::factory()->student()->enrolledIn($classroom)->create();
+    $admin = User::factory()->admin()->create();
+    $mission = Mission::factory()->for($classroom->subject)->create(['game_key' => 'G5-ENG-M1']);
+    $headers = ['X-Learner-Progress' => '1'];
+
+    $this->actingAs($admin)->get(route('admin.students.show', $student), $headers)
+        ->assertOk()->assertHeader('X-Learner-Progress', '1')->assertDontSeeText($mission->title);
+
+    Sanctum::actingAs($student);
+    $this->postJson(route('game.sync'), gameSave($student, [gameSaveMission('G5-ENG-M1', [5])]))->assertOk();
+
+    $this->actingAs($admin, 'web')->get(route('admin.students.show', $student), $headers)
+        ->assertOk()->assertHeader('X-Learner-Progress', '1')->assertSeeText($mission->title);
+
+    $this->actingAs($classroom->teacher, 'web')->get(route('teacher.students.show', $student), $headers)
+        ->assertOk()->assertHeader('X-Learner-Progress', '1')->assertSeeText($mission->title);
+});
 
 it('stores mission progress, rewards and the recalculated points from the save', function () {
     Date::setTestNow('2026-11-24 10:00:00');

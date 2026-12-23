@@ -18,7 +18,7 @@
             @if ($currentTerm)
                 <x-badge color="sun" icon="calendar-range" size="lg">{{ $currentTerm->name }} · SY {{ $currentTerm->schoolYear->name }}</x-badge>
             @else
-                <x-badge color="slate" icon="calendar-range" size="lg">No active quarter</x-badge>
+                <x-badge color="slate" icon="calendar-range" size="lg">No active term</x-badge>
             @endif
             <x-badge color="leaf" icon="clipboard-check" size="lg">{{ trans_choice(':count quiz attempt|:count quiz attempts', $weekOverview['attempts']) }} in the last 7 days</x-badge>
             @if ($openModeration > 0)

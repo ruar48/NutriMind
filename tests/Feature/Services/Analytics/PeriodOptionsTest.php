@@ -41,7 +41,7 @@ it('offers the current quarter and the other quarters of the active school year'
         '7d' => 'Last 7 days',
         '30d' => 'Last 30 days',
         '90d' => 'Last 90 days',
-        'quarter' => 'Current quarter · 2nd Quarter',
+        'quarter' => 'Current term · 2nd Quarter',
         'term-'.$first->id => '1st Quarter · Jun 16 – Aug 29, 2026',
         'term-'.$third->id => '3rd Quarter · Nov 23, 2026 – Feb 5, 2027',
         'custom' => 'Custom range',

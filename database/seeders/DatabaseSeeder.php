@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Seeds the NutriMind demo school: a Philippine public elementary school in the middle of its 2nd Quarter.
+ * Seeds the NutriMind demo school: a Philippine public elementary school in the middle of Term 2.
  *
  * Every run produces the same school. The demo data draws from seeded streams, and PHP's global generator and
  * Faker are seeded as well so any code that relies on them is deterministic too; the global generator is

@@ -17,6 +17,7 @@ use App\Services\Monitoring\LearnerRoster;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\View\View;
 
@@ -64,14 +65,14 @@ class StudentController extends Controller
      * Show a learner's progress in the subjects of the teacher's classrooms the learner is enrolled in.
      */
     #[Authorize('viewAsTeacher', 'student')]
-    public function show(Request $request, User $student, LearnerProgressService $progress): View
+    public function show(Request $request, User $student, LearnerProgressService $progress): View|Response
     {
         $teacher = $request->user();
         $subjectIds = $progress->teacherSubjectIds($teacher, $student);
         $summary = $progress->summarize($student, $subjectIds);
         $canGiveFeedback = $teacher->can('giveFeedbackTo', $student);
 
-        return view('teacher.students.show', [
+        $progressData = [
             'student' => $student,
             'summary' => $summary,
             'attempts' => $student->quizAttempts()
@@ -92,6 +93,16 @@ class StudentController extends Controller
                 ->orderByDesc('id')
                 ->get(),
             'modules' => $this->moduleProgress($student, $subjectIds),
+        ];
+
+        if ($request->headers->has('X-Learner-Progress')) {
+            return response()->view('teacher.students.progress', $progressData)
+                ->header('X-Learner-Progress', '1')
+                ->header('Cache-Control', 'private, no-store');
+        }
+
+        return view('teacher.students.show', [
+            ...$progressData,
             'canGiveFeedback' => $canGiveFeedback,
             'feedback' => $canGiveFeedback
                 ? $teacher->feedbackGiven()

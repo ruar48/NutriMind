@@ -2,11 +2,11 @@
     $breadcrumbs = [['label' => 'Dashboard', 'url' => route('admin.dashboard')], ['label' => 'School years']];
 @endphp
 
-<x-layouts.app title="School years" description="School years and quarters of the school calendar.">
+<x-layouts.app title="School years" description="School years and terms of the school calendar.">
     <x-page-header
         eyebrow="Academic setup"
-        title="School years & quarters"
-        description="The active school year and its current quarter appear in every portal. Teachers open classrooms in the active year."
+        title="School years & terms"
+        description="The active school year and its current term appear in every portal. Teachers open classrooms in the active year."
         :breadcrumbs="$breadcrumbs"
     >
         <x-slot:actions>
@@ -32,7 +32,7 @@
             data-animate
         >
             <x-slot:actions>
-                <x-button variant="secondary" size="sm" icon="eye" :href="route('admin.school-years.show', $activeSchoolYear)">Manage quarters</x-button>
+                <x-button variant="secondary" size="sm" icon="eye" :href="route('admin.school-years.show', $activeSchoolYear)">Manage terms</x-button>
             </x-slot:actions>
 
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-5">
@@ -48,7 +48,7 @@
                         @if ($currentTerm)
                             <x-badge color="leaf" icon="circle-check">{{ $currentTerm->name }} is current</x-badge>
                         @else
-                            <x-badge color="sun" icon="triangle-alert">No current quarter</x-badge>
+                            <x-badge color="sun" icon="triangle-alert">No current term</x-badge>
                         @endif
                         <x-badge color="slate" icon="school">{{ trans_choice(':count classroom|:count classrooms', $activeSchoolYear->classrooms_count) }}</x-badge>
                     </div>
@@ -102,7 +102,7 @@
                     </x-slot:actions>
                 </x-empty-state>
             @else
-                <x-empty-state variant="card" illustration="hourglass" title="No school years yet" description="Create the current school year first. NutriMind can split it into four quarters for you.">
+                <x-empty-state variant="card" illustration="hourglass" title="No school years yet" description="Create the current school year first. NutriMind can split it into academic terms for you.">
                     <x-slot:actions>
                         <x-button :href="route('admin.school-years.create')" icon="plus">New school year</x-button>
                     </x-slot:actions>
@@ -113,7 +113,7 @@
                 <x-slot:head>
                     <x-table.th>School year</x-table.th>
                     <x-table.th>Status</x-table.th>
-                    <x-table.th align="right">Quarters</x-table.th>
+                    <x-table.th align="right">Terms</x-table.th>
                     <x-table.th align="right">Classrooms</x-table.th>
                     <x-table.th align="right"><span class="sr-only">Actions</span></x-table.th>
                 </x-slot:head>
@@ -142,7 +142,7 @@
                         <x-table.td align="right" numeric>{{ number_format($schoolYear->classrooms_count) }}</x-table.td>
                         <x-table.td align="right">
                             <x-dropdown variant="icon" icon="ellipsis-vertical" :label="'Actions for '.$schoolYear->name">
-                                <x-dropdown.item :href="route('admin.school-years.show', $schoolYear)" icon="eye">View quarters</x-dropdown.item>
+                                <x-dropdown.item :href="route('admin.school-years.show', $schoolYear)" icon="eye">View terms</x-dropdown.item>
                                 <x-dropdown.item :href="route('admin.school-years.edit', $schoolYear)" icon="pencil">Edit</x-dropdown.item>
                                 @unless ($schoolYear->is_active)
                                     <x-confirm-dialog
@@ -150,7 +150,7 @@
                                         method="PUT"
                                         :danger="false"
                                         :title="'Make '.$schoolYear->name.' the active school year?'"
-                                        :message="$activeSchoolYear ? $activeSchoolYear->name.' stops being active. Teachers open new classrooms in '.$schoolYear->name.', and the quarter that covers today becomes current.' : 'Teachers open new classrooms in '.$schoolYear->name.', and the quarter that covers today becomes current.'"
+                                        :message="$activeSchoolYear ? $activeSchoolYear->name.' stops being active. Teachers open new classrooms in '.$schoolYear->name.', and the term that covers today becomes current.' : 'Teachers open new classrooms in '.$schoolYear->name.', and the term that covers today becomes current.'"
                                         confirm="Make active"
                                         button="Make active"
                                         button-variant="menu"
@@ -166,7 +166,7 @@
                                     <x-confirm-dialog
                                         :action="route('admin.school-years.destroy', $schoolYear)"
                                         :title="'Delete '.$schoolYear->name.'?'"
-                                        :message="'The school year and its '.trans_choice(':count quarter|:count quarters', $schoolYear->terms_count).' are removed. Quizzes and lesson plans linked to those quarters lose the link. This cannot be undone.'"
+                                        :message="'The school year and its '.trans_choice(':count term|:count terms', $schoolYear->terms_count).' are removed. Quizzes and lesson plans linked to those terms lose the link. This cannot be undone.'"
                                         confirm="Delete school year"
                                         button="Delete"
                                         button-variant="menu"

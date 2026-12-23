@@ -249,6 +249,11 @@ describe('store', function () use ($classrooms, $otherRoles) {
             ->and($credentials)->toBe([['name' => 'Juan Dela Cruz', 'username' => 'jdelacruz', 'password' => $credentials[0]['password']]])
             ->and($credentials[0]['password'])->toMatch('/^('.implode('|', StudentAccounts::PASSWORD_WORDS).')-\d{4}$/')
             ->and(Hash::check($credentials[0]['password'], $learner->password))->toBeTrue();
+
+        $this->postJson(route('game.login'), ['username' => $learner->username, 'password' => $credentials[0]['password']])
+            ->assertOk()
+            ->assertJsonPath('data.id', $learner->id)
+            ->assertJsonStructure(['token']);
     });
 
     it('keeps typed sign-in details and shows no credentials', function () {
@@ -257,16 +262,21 @@ describe('store', function () use ($classrooms, $otherRoles) {
                 'name' => 'Ana Reyes',
                 'grade_level' => '6',
                 'username' => 'ana_reyes',
-                'password' => 'mango2026',
-                'password_confirmation' => 'mango2026',
+                'password' => ' Mango!2026 ',
+                'password_confirmation' => ' Mango!2026 ',
             ])
             ->assertSessionHasNoErrors()
             ->assertSessionMissing('credentials');
 
         $learner = User::query()->where('username', 'ana_reyes')->firstOrFail();
-        expect(Hash::check('mango2026', $learner->password))->toBeTrue()
+        expect(Hash::check(' Mango!2026 ', $learner->password))->toBeTrue()
             ->and($learner->studentProfile->grade_level)->toBe(GradeLevel::Six)
             ->and($learner->enrolledClassrooms()->exists())->toBeFalse();
+
+        $this->postJson(route('game.login'), ['username' => $learner->username, 'password' => ' Mango!2026 '])
+            ->assertOk()
+            ->assertJsonPath('data.id', $learner->id)
+            ->assertJsonStructure(['token']);
     });
 
     it('shows the credentials when only the username was generated', function () {
@@ -327,6 +337,7 @@ describe('store', function () use ($classrooms, $otherRoles) {
         'long username' => [fn (): array => ['username' => str_repeat('a', 31)], 'username', 'The username field must not be greater than 30 characters.'],
         'weak password' => [fn (): array => ['password' => 'mangoes', 'password_confirmation' => 'mangoes'], 'password', 'The password field must be at least 8 characters.'],
         'unconfirmed password' => [fn (): array => ['password' => 'mango2026', 'password_confirmation' => 'mango2027'], 'password', 'The password field confirmation does not match.'],
+        'only password confirmation' => [fn (): array => ['password_confirmation' => 'mango2026'], 'password', 'The password field is required when password confirmation is present.'],
         'archived classroom' => [fn (array $setup): array => ['classroom_ids' => [$setup['archived']->id]], 'classroom_ids.0', 'Choose classrooms of the current school year that are not archived.'],
         'past school year' => [fn (array $setup): array => ['classroom_ids' => [$setup['lastYear']->id]], 'classroom_ids.0', 'Choose classrooms of the current school year that are not archived.'],
         'unknown classroom' => [fn (): array => ['classroom_ids' => [999999]], 'classroom_ids.0', 'Choose classrooms of the current school year that are not archived.'],

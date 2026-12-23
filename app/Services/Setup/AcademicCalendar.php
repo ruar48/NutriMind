@@ -11,76 +11,94 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * School-year and quarter bookkeeping for the administrator's academic setup.
+ * School-year and term bookkeeping for the administrator's academic setup.
  *
- * Exactly one school year is active at a time, and only one quarter (of the active year) is the current
- * quarter. Date comparisons happen in PHP because seeded and Eloquent-written date columns use different
+ * Exactly one school year is active at a time, and only one term of the active year is current.
+ * Date comparisons happen in PHP because seeded and Eloquent-written date columns use different
  * string formats ("2026-06-15" and "2026-06-15 00:00:00"), which string comparisons in SQL would mix up.
  */
 class AcademicCalendar
 {
     /**
-     * The number of quarters a new school year is split into.
+     * The number of terms in the current DepEd calendar.
      */
-    public const QUARTERS_PER_YEAR = 4;
+    public const TERMS_PER_YEAR = 3;
+
+    public const THREE_TERM_CUTOVER = '2026-06-01';
+
+    public const DEPED_2026_TERMS = [
+        ['2026-06-08', '2026-09-15'],
+        ['2026-09-16', '2026-12-18'],
+        ['2027-01-04', '2027-04-08'],
+    ];
+
+    public static function termCount(DateTimeInterface $startsOn): int
+    {
+        return $startsOn->format('Y-m-d') < self::THREE_TERM_CUTOVER ? 4 : self::TERMS_PER_YEAR;
+    }
 
     /**
-     * The most terms one school year may have (the highest allowed sequence).
-     */
-    public const MAX_TERMS = 8;
-
-    /**
-     * Split a date range into four consecutive, non-overlapping quarters that cover it completely.
+     * Use the official 2026–2027 schedule, or split other years into consecutive periods.
      *
-     * The days that do not divide evenly go to the first quarters, one each.
+     * The days that do not divide evenly go to the first terms, one each.
      *
      * @return list<array{name: string, sequence: int, starts_on: string, ends_on: string}>
      */
-    public function quarterPlan(DateTimeInterface $startsOn, DateTimeInterface $endsOn): array
+    public function termPlan(DateTimeInterface $startsOn, DateTimeInterface $endsOn): array
     {
         $start = CarbonImmutable::parse($startsOn->format('Y-m-d'));
         $end = CarbonImmutable::parse($endsOn->format('Y-m-d'));
+        if ($start->toDateString() === self::DEPED_2026_TERMS[0][0] && $end->toDateString() === self::DEPED_2026_TERMS[2][1]) {
+            return array_map(fn (array $dates, int $index): array => [
+                'name' => self::termName($index + 1, $start),
+                'sequence' => $index + 1,
+                'starts_on' => $dates[0],
+                'ends_on' => $dates[1],
+            ], self::DEPED_2026_TERMS, array_keys(self::DEPED_2026_TERMS));
+        }
+
+        $termCount = self::termCount($start);
         $days = (int) $start->diffInDays($end) + 1;
-        $baseLength = intdiv($days, self::QUARTERS_PER_YEAR);
-        $extraDays = $days % self::QUARTERS_PER_YEAR;
+        $baseLength = intdiv($days, $termCount);
+        $extraDays = $days % $termCount;
 
         $plan = [];
         $cursor = $start;
 
-        for ($index = 0; $index < self::QUARTERS_PER_YEAR; $index++) {
+        for ($index = 0; $index < $termCount; $index++) {
             $length = $baseLength + ($index < $extraDays ? 1 : 0);
-            $quarterEnd = $cursor->addDays($length - 1);
+            $termEnd = $cursor->addDays($length - 1);
 
             $plan[] = [
-                'name' => self::quarterName($index + 1),
+                'name' => self::termName($index + 1, $start),
                 'sequence' => $index + 1,
                 'starts_on' => $cursor->toDateString(),
-                'ends_on' => $quarterEnd->toDateString(),
+                'ends_on' => $termEnd->toDateString(),
             ];
 
-            $cursor = $quarterEnd->addDay();
+            $cursor = $termEnd->addDay();
         }
 
         return $plan;
     }
 
     /**
-     * Create the four quarters of a school year from its date range.
+     * Create the academic terms of a school year from its date range.
      *
      * @return Collection<int, AcademicTerm>
      */
-    public function createQuarters(SchoolYear $schoolYear): Collection
+    public function createTerms(SchoolYear $schoolYear): Collection
     {
-        return collect($this->quarterPlan($schoolYear->starts_on, $schoolYear->ends_on))
-            ->map(fn (array $quarter): AcademicTerm => $schoolYear->terms()->create($quarter));
+        return collect($this->termPlan($schoolYear->starts_on, $schoolYear->ends_on))
+            ->map(fn (array $term): AcademicTerm => $schoolYear->terms()->create($term));
     }
 
     /**
-     * Make the school year the only active one and pick its current quarter.
+     * Make the school year the only active one and pick its current term.
      *
-     * Every other school year and every quarter of another year is deactivated. When none of the year's
-     * quarters is active yet, the quarter whose dates include today becomes the current one (if any).
-     * Returns the year's current quarter afterwards, or null when it has none.
+     * Every other school year and every term of another year is deactivated. When none of the year's
+     * terms is active yet, the term whose dates include today becomes the current one (if any).
+     * Returns the year's current term afterwards, or null when it has none.
      */
     public function activateSchoolYear(SchoolYear $schoolYear): ?AcademicTerm
     {
@@ -108,7 +126,7 @@ class AcademicCalendar
     }
 
     /**
-     * Make the quarter the only current quarter.
+     * Make the term the only current term.
      */
     public function activateTerm(AcademicTerm $term): void
     {
@@ -132,7 +150,7 @@ class AcademicCalendar
     }
 
     /**
-     * Get the first quarter of the school year (in sequence order) whose dates overlap the range, ignoring one quarter.
+     * Get the first term of the school year (in sequence order) whose dates overlap the range, ignoring one term.
      */
     public function overlappingTerm(SchoolYear $schoolYear, DateTimeInterface $startsOn, DateTimeInterface $endsOn, ?int $ignoreId = null): ?AcademicTerm
     {
@@ -162,10 +180,14 @@ class AcademicCalendar
     }
 
     /**
-     * Get the conventional name of a quarter ("1st Quarter", "2nd Quarter", …).
+     * Get the period name used by the calendar for that school year.
      */
-    public static function quarterName(int $sequence): string
+    public static function termName(int $sequence, DateTimeInterface $startsOn): string
     {
+        if (self::termCount($startsOn) === self::TERMS_PER_YEAR) {
+            return 'Term '.$sequence;
+        }
+
         $suffix = match (true) {
             in_array($sequence % 100, [11, 12, 13], true) => 'th',
             $sequence % 10 === 1 => 'st',

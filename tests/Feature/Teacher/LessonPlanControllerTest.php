@@ -359,7 +359,7 @@ describe('store', function () {
 
         $this->actingAs(User::factory()->teaching($subject)->create())
             ->post(route('teacher.lesson-plans.store'), lessonPlanPayload($subject, ['academic_term_id' => $oldTerm->id]))
-            ->assertSessionHasErrors(['academic_term_id' => 'Choose a quarter of the active school year.']);
+            ->assertSessionHasErrors(['academic_term_id' => 'Choose a term of the active school year.']);
     });
 
     it('only accepts a published module of the plan\'s subject and grade', function (string $case) {

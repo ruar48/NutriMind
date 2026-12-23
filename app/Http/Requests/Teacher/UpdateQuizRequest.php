@@ -137,7 +137,7 @@ class UpdateQuizRequest extends QuizSettingsRequest
     }
 
     /**
-     * Get the quarter ids the quiz may use: the current school year's quarters and its current quarter.
+     * Get the term ids the quiz may use: the current school year's terms and its current term.
      *
      * @return list<int>
      */

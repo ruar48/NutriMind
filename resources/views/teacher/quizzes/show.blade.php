@@ -161,7 +161,7 @@
                     <x-detail-row label="Question order" icon="shuffle" :value="$quiz->shuffle_questions ? 'Shuffled' : 'As written'" />
                     <x-detail-row label="Correct answers" icon="eye" :value="$quiz->show_correct_answers ? 'Shown after submitting' : 'Hidden from learners'" />
                     <x-detail-row label="Learning module" icon="map" :value="$quiz->module?->title" />
-                    <x-detail-row label="Quarter" icon="calendar-range" :value="$quiz->academicTerm?->name" />
+                    <x-detail-row label="Term" icon="calendar-range" :value="$quiz->academicTerm?->name" />
                     <x-detail-row label="Opens" icon="calendar" :value="$window['available_from']?->format('M j, Y g:i A') ?? 'When published'" />
                     <x-detail-row label="Due" icon="calendar-check" :value="$window['due_at']?->format('M j, Y g:i A') ?? 'No due date'" />
                 </x-definition-list>

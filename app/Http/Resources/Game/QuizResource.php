@@ -30,6 +30,7 @@ class QuizResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'instructions' => $this->instructions,
+            'academic_term' => $this->academicTerm?->name,
             'subject' => [
                 'name' => $this->subject->name,
                 'code' => $this->subject->code,

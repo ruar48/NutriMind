@@ -35,13 +35,13 @@ final class QuizCatalog
                 self::quiz('Pinggang Pinoy Plate Quiz', ['H5N-Ic-2'], -33, 'published', 10, shuffle: true),
                 self::quiz('Smart Snacking Quiz', ['H5N-IIa-1'], -12, 'published', 10, shuffle: true),
                 self::quiz('Hydration Heroes Quiz', ['H5N-IIc-3'], 5, 'published', 10, minutes: 15),
-                self::quiz('Quarter 2 Health Summative Test', [], 13, 'draft', 12, minutes: 40, attempts: 1, reviewed: false),
+                self::quiz('Term 2 Health Summative Test', [], 13, 'draft', 12, minutes: 40, attempts: 1, reviewed: false),
             ]),
             self::group('santos', 'SCIENCE', 5, ['Sampaguita'], [
                 self::quiz('Plants We Eat Quiz', ['S5LT-Ie-1'], -47, 'closed', 9, minutes: 15),
                 self::quiz('Digestive System Quiz: Mouth to Stomach', ['S5LT-IIa-1'], -26, 'published', 10),
                 self::quiz('Digestive System Quiz: The Intestines', ['S5LT-IIa-1'], -6, 'published', 10, attempts: 3),
-                self::quiz('Science 5 Quarter 2 Assessment', [], 11, 'draft', 10, minutes: 40, attempts: 1),
+                self::quiz('Science 5 Term 2 Assessment', [], 11, 'draft', 10, minutes: 40, attempts: 1),
             ]),
             self::group('santos', 'HEALTH', 6, ['Narra'], [
                 self::quiz('Vitamins and Minerals Quiz', ['H6N-Ia-1'], -50, 'closed', 10),
@@ -59,7 +59,7 @@ final class QuizCatalog
                 self::quiz('Edible Plant Parts Quiz', ['S5LT-Ie-1'], -49, 'closed', 9, minutes: 15),
                 self::quiz('Digestive System Check', ['S5LT-IIa-1'], -28, 'published', 10),
                 self::quiz('Digestion and Healthy Habits', ['S5LT-IIa-1'], -8, 'published', 10, showAnswers: false),
-                self::quiz('Science 5 Mid-Quarter Review', [], 6, 'published', 10, minutes: 30, attempts: null),
+                self::quiz('Science 5 Midterm Review', [], 6, 'published', 10, minutes: 30, attempts: null),
             ]),
             self::group('villanueva', 'SCIENCE', 6, ['Molave'], [
                 self::quiz('Food Web Challenge', ['S6LT-If-1'], -42, 'closed', 9, minutes: 15),
@@ -75,7 +75,7 @@ final class QuizCatalog
                 self::quiz('Vitamins and Minerals Check', ['H6N-Ia-1'], -46, 'closed', 10),
                 self::quiz('Food Label Quiz', ['H6N-Ib-2'], -30, 'published', 10),
                 self::quiz('Nutritional Disorders Check', ['H6N-IIa-1'], -9, 'published', 10),
-                self::quiz('Health 6 Quarter 2 Test', [], 12, 'draft', 12, minutes: 40, attempts: 1),
+                self::quiz('Health 6 Term 2 Test', [], 12, 'draft', 12, minutes: 40, attempts: 1),
             ]),
             self::group('mendoza', 'PE', 6, ['Mahogany'], [
                 self::quiz('Food as Fuel Quiz', ['PE6PF-Ib-1'], -34, 'closed', 8, minutes: 10, passing: 70),

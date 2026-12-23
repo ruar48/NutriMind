@@ -390,7 +390,7 @@ describe('store', function () {
 
         $this->actingAs($teacher)
             ->post(route('teacher.quizzes.store'), quizSettingsFormPayload($subject, GradeLevel::Five, ['academic_term_id' => $oldTerm->id]))
-            ->assertSessionHasErrors(['academic_term_id' => 'Choose a quarter of the current school year.']);
+            ->assertSessionHasErrors(['academic_term_id' => 'Choose a term of the current school year.']);
     });
 
     it('only accepts the teacher’s active classrooms of the same subject and grade', function (Closure $makeClassroom) {

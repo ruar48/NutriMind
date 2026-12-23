@@ -42,7 +42,7 @@ it('shows a new school the setup checklist and empty states', function () {
         ->assertSeeText('Finish setting up San Isidro Elementary School')
         ->assertSee('data-insights-setup="5"', false)
         ->assertSee('data-setup-step="school-year" data-done="false"', false)
-        ->assertSeeText('No active quarter')
+        ->assertSeeText('No active term')
         ->assertSeeText('Engagement appears here once learners play in this period.')
         ->assertSeeText('No sign-ins yet')
         ->assertSeeText('All clear')

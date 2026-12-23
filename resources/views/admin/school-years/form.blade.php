@@ -8,7 +8,7 @@
     <x-page-header
         eyebrow="Academic setup"
         :title="$isEditing ? 'Edit '.$schoolYear->name : 'New school year'"
-        :description="$isEditing ? 'Change the name or the dates. Quarters must stay inside the school year.' : 'Set the first and last day of classes. You can split the year into quarters right away.'"
+        :description="$isEditing ? 'Change the name or the dates. Terms must stay inside the school year.' : 'Set the first and last day of classes. You can split the year into terms right away.'"
         :breadcrumbs="array_values(array_filter([
             ['label' => 'Dashboard', 'url' => route('admin.dashboard')],
             ['label' => 'School years', 'url' => route('admin.school-years.index')],
@@ -53,19 +53,19 @@
             <x-form.input name="ends_on" type="date" label="End date" :value="$schoolYear->ends_on" hint="Last day of classes." required data-setup-year-end />
         </x-form.section>
 
-        <x-form.section title="Quarters & activation" description="Quarters organize quizzes and lesson plans. Only one school year is active at a time.">
+        <x-form.section title="Terms & activation" description="Terms organize quizzes and lesson plans. Only one school year is active at a time.">
             <div class="flex flex-col gap-5">
                 @if ($canCreateQuarters)
                     <x-form.toggle
                         name="create_quarters"
-                        label="Create four quarters"
-                        description="Splits the dates into the 1st to 4th Quarter of about equal length. You can adjust each quarter afterwards."
+                        label="Create academic terms"
+                        description="Uses DepEd’s schedule for SY 2026–2027. Other years are split into periods of about equal length, with dates you can adjust."
                         :checked="$isEditing ? request()->boolean('quarters') : true"
                         unchecked-value="0"
                     />
                 @else
-                    <x-alert variant="info" :title="'This school year has '.trans_choice(':count quarter|:count quarters', $termsCount)">
-                        Add, edit or delete quarters on the
+                    <x-alert variant="info" :title="'This school year has '.trans_choice(':count term|:count terms', $termsCount)">
+                        Add, edit or delete terms on the
                         <a href="{{ route('admin.school-years.show', $schoolYear) }}" class="font-semibold underline underline-offset-2">school year page</a>.
                     </x-alert>
                 @endif
@@ -79,8 +79,8 @@
                         name="make_active"
                         label="Make this the active school year"
                         :description="$otherActiveYear
-                            ? $otherActiveYear->name.' stops being active. The quarter that covers today becomes the current quarter.'
-                            : 'The quarter that covers today becomes the current quarter.'"
+                            ? $otherActiveYear->name.' stops being active. The term that covers today becomes the current term.'
+                            : 'The term that covers today becomes the current term.'"
                         :checked="false"
                         unchecked-value="0"
                     />

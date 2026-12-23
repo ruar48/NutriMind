@@ -109,7 +109,7 @@
                                             @endunless
                                         </p>
                                         <p class="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-                                            {{ collect([$module->world_name, $module->quarter ? 'Quarter '.$module->quarter : null, $module->competency_code])->filter()->implode(' · ') }}
+                                            {{ collect([$module->world_name, $module->quarter ? 'Term '.$module->quarter : null, $module->competency_code])->filter()->implode(' · ') }}
                                         </p>
                                     </div>
                                     <div class="flex items-center gap-4 text-xs text-ink-500 dark:text-ink-400" data-js-only>
@@ -207,7 +207,7 @@
                     </x-detail-row>
                     <x-detail-row label="Learning competency" :value="$lessonPlan->learning_competency" />
                     <x-detail-row label="Game module" :value="$lessonPlan->module?->title" />
-                    <x-detail-row label="Quarter" :value="$lessonPlan->academicTerm?->name" />
+                    <x-detail-row label="Term" :value="$lessonPlan->academicTerm?->name" />
                     <x-detail-row label="Week" :value="$lessonPlan->week_number ? 'Week '.$lessonPlan->week_number : null" />
                     <x-detail-row label="Dates">
                         @if ($lessonPlan->starts_on || $lessonPlan->ends_on)

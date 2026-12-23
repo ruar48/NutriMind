@@ -13,17 +13,17 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 /**
- * The fields shared by the add and edit quarter forms.
+ * The fields shared by the add and edit term forms.
  */
 abstract class AcademicTermFormRequest extends FormRequest
 {
     /**
-     * Get the school year the quarter belongs to.
+     * Get the school year the term belongs to.
      */
     abstract protected function schoolYear(): SchoolYear;
 
     /**
-     * Get the quarter being edited, or null while adding one.
+     * Get the term being edited, or null while adding one.
      */
     abstract protected function term(): ?AcademicTerm;
 
@@ -54,7 +54,7 @@ abstract class AcademicTermFormRequest extends FormRequest
             'sequence' => [
                 'required',
                 'integer',
-                'between:1,'.AcademicCalendar::MAX_TERMS,
+                'between:1,'.max(AcademicCalendar::termCount($this->schoolYear()->starts_on), $this->term()?->sequence ?? 0),
                 Rule::unique('academic_terms', 'sequence')->where('school_year_id', $schoolYearId)->ignore($this->term()),
             ],
             'starts_on' => ['required', 'date'],
@@ -72,8 +72,8 @@ abstract class AcademicTermFormRequest extends FormRequest
         $schoolYearName = $this->schoolYear()->name;
 
         return [
-            'name.unique' => "Another quarter of {$schoolYearName} already has this name.",
-            'sequence.unique' => "Another quarter of {$schoolYearName} is already number :input.",
+            'name.unique' => "Another term of {$schoolYearName} already has this name.",
+            'sequence.unique' => "Another term of {$schoolYearName} is already number :input.",
             'ends_on.after' => 'The end date must be after the start date.',
         ];
     }
@@ -86,15 +86,15 @@ abstract class AcademicTermFormRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'name' => 'quarter name',
-            'sequence' => 'quarter number',
+            'name' => 'term name',
+            'sequence' => 'term number',
             'starts_on' => 'start date',
             'ends_on' => 'end date',
         ];
     }
 
     /**
-     * Get the checks that keep the quarter inside its school year and apart from the other quarters.
+     * Get the checks that keep the term inside its school year and apart from the other terms.
      *
      * @return list<Closure(Validator): void>
      */

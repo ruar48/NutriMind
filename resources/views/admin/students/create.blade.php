@@ -23,8 +23,8 @@
         <x-form.section title="Game sign-in" description="What the learner types in the NutriMind game. Generated details are shown to you once, ready to print or copy." columns="2">
             <x-form.input name="username" label="Username" autocomplete="off" maxlength="30" hint="Optional. Generated from the name when empty (e.g. jdelacruz)." />
             <div class="hidden @lg:block" aria-hidden="true"></div>
-            <x-form.password name="password" label="Password" autocomplete="new-password" hint="Optional. Generated when empty (e.g. mango-4821)." />
-            <x-form.password name="password_confirmation" label="Confirm password" autocomplete="new-password" />
+            <x-form.password name="password" label="Password" autocomplete="new-password" maxlength="255" hint="Use at least 8 characters with letters and numbers. Leave both password fields empty to generate one." />
+            <x-form.password name="password_confirmation" label="Confirm password" autocomplete="new-password" maxlength="255" />
         </x-form.section>
 
         <x-form.section title="Classrooms" description="Optional. Enroll the learner in classrooms of the current school year that match their grade.">

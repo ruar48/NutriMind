@@ -21,7 +21,7 @@
             @if ($currentTerm)
                 <x-badge color="sky" icon="calendar-range" size="lg">{{ $currentTerm->name }} · SY {{ $currentTerm->schoolYear->name }}</x-badge>
             @else
-                <x-badge color="slate" icon="calendar-range" size="lg">No active quarter</x-badge>
+                <x-badge color="slate" icon="calendar-range" size="lg">No active term</x-badge>
             @endif
             <x-badge color="sun" icon="calendar-check" size="lg" data-insights-due-this-week="{{ $quizzesDueThisWeek }}">{{ trans_choice(':count quiz due this week|:count quizzes due this week', $quizzesDueThisWeek) }}</x-badge>
             <x-badge color="carrot" icon="flame" size="lg">{{ trans_choice(':count mission completed this week|:count missions completed this week', $weekOverview['missionsCompleted']) }}</x-badge>

@@ -8,7 +8,7 @@ use App\Models\SchoolYear;
 class StoreAcademicTermRequest extends AcademicTermFormRequest
 {
     /**
-     * Get the school year the quarter is added to (the route's school year).
+     * Get the school year the term is added to (the route's school year).
      */
     protected function schoolYear(): SchoolYear
     {
@@ -16,7 +16,7 @@ class StoreAcademicTermRequest extends AcademicTermFormRequest
     }
 
     /**
-     * Get the quarter being edited: none, a new one is being added.
+     * Get the term being edited: none, a new one is being added.
      */
     protected function term(): ?AcademicTerm
     {

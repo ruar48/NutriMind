@@ -76,7 +76,7 @@ enum LearnerArchetype: string
     }
 
     /**
-     * Get the typical share of a past quarter's module activities the learner completed.
+     * Get the typical share of a past term's module activities the learner completed.
      */
     public function pastModuleCompletion(): float
     {
@@ -90,12 +90,12 @@ enum LearnerArchetype: string
     }
 
     /**
-     * Get how fast the learner works through the current quarter's activities (1 = on schedule).
+     * Get how fast the learner works through the current term's activities (1 = on schedule).
      */
     public function pace(): float
     {
         return match ($this) {
-            self::Star => 1.25,
+            self::Star => 1.70,
             self::Strong => 1.12,
             self::Steady => 1.0,
             self::Developing => 0.85,

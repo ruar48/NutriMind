@@ -1,6 +1,6 @@
 @php
     $isFiltered = collect($filters)->contains(fn ($value) => $value !== null);
-    $quarterOptions = ['1' => '1st Quarter', '2' => '2nd Quarter', '3' => '3rd Quarter', '4' => '4th Quarter', 'none' => 'No quarter'];
+    $quarterOptions = ['1' => 'Term 1', '2' => 'Term 2', '3' => 'Term 3', 'none' => 'No term'];
 @endphp
 
 <x-layouts.app title="Learning modules">
@@ -29,14 +29,14 @@
     >
         <x-form.select name="subject" label="Subject" hide-label placeholder="All subjects" :options="$subjectOptions" :value="$filters['subject']" :old="false" class="sm:w-48" />
         <x-form.select name="grade" label="Grade level" hide-label placeholder="All grades" :options="\App\Enums\GradeLevel::options()" :value="$filters['grade']" :old="false" class="sm:w-36" />
-        <x-form.select name="quarter" label="Quarter" hide-label placeholder="Any quarter" :options="$quarterOptions" :value="$filters['quarter']" :old="false" class="sm:w-40" />
+        <x-form.select name="quarter" label="Term" hide-label placeholder="Any term" :options="$quarterOptions" :value="$filters['quarter']" :old="false" class="sm:w-40" />
         <x-form.select name="status" label="Status" hide-label placeholder="Any status" :options="['published' => 'Published', 'draft' => 'Draft']" :value="$filters['status']" :old="false" class="sm:w-36" />
     </x-filter-bar>
 
     @if ($modules->isEmpty())
         @if ($isFiltered)
             <x-empty-state variant="card" illustration="search" title="No modules match your filters"
-                description="Try another subject, grade or quarter, or clear the filters.">
+                description="Try another subject, grade or term, or clear the filters.">
                 <x-slot:actions>
                     <x-button variant="secondary" icon="rotate-ccw" :href="route('admin.modules.index')">Clear filters</x-button>
                 </x-slot:actions>
@@ -55,7 +55,7 @@
                 <x-table.th>Module</x-table.th>
                 <x-table.th>Subject</x-table.th>
                 <x-table.th>Grade</x-table.th>
-                <x-table.th>Quarter</x-table.th>
+                <x-table.th>Term</x-table.th>
                 <x-table.th>Competency</x-table.th>
                 <x-table.th align="right">Activities</x-table.th>
                 <x-table.th align="right">Missions</x-table.th>
@@ -77,7 +77,7 @@
                     </x-table.td>
                     <x-table.td><x-subject-chip :subject="$module->subject" size="sm" /></x-table.td>
                     <x-table.td><x-badge :color="$module->grade_level->color()" size="sm">{{ $module->grade_level->label() }}</x-badge></x-table.td>
-                    <x-table.td class="whitespace-nowrap">{{ $module->quarter ? 'Q'.$module->quarter : '—' }}</x-table.td>
+                    <x-table.td class="whitespace-nowrap">{{ $module->quarter ? 'Term '.$module->quarter : '—' }}</x-table.td>
                     <x-table.td>
                         @if ($module->competency_code)
                             <span class="font-mono text-xs whitespace-nowrap text-ink-700 dark:text-ink-200" @if ($module->learning_competency) title="{{ $module->learning_competency }}" @endif>{{ $module->competency_code }}</span>

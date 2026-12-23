@@ -12,7 +12,7 @@ use Illuminate\Validation\Validator;
 /**
  * The period filter shared by the analytics pages: the choices, their validation and the period they select.
  *
- * Choices: rolling windows (7, 30, 90 days), the current quarter, the other quarters of the active school year and
+ * Choices: rolling windows (7, 30, 90 days), the current term, the other terms of the active school year and
  * a custom range of at most MAX_CUSTOM_DAYS days. A custom range with a missing end ends today; a missing start
  * makes it CUSTOM_DEFAULT_DAYS long, so choosing "Custom range" alone never fails.
  */
@@ -24,7 +24,7 @@ class PeriodOptions
     public const DEFAULT = '30d';
 
     /**
-     * The value of the current-quarter choice.
+     * The value of the current-term choice.
      */
     public const CURRENT_QUARTER = 'quarter';
 
@@ -64,7 +64,7 @@ class PeriodOptions
         }
 
         if ($currentTerm !== null) {
-            $options[self::CURRENT_QUARTER] = 'Current quarter · '.$currentTerm->name;
+            $options[self::CURRENT_QUARTER] = 'Current term · '.$currentTerm->name;
         }
 
         foreach ($terms as $term) {

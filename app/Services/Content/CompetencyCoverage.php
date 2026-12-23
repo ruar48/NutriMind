@@ -5,6 +5,7 @@ namespace App\Services\Content;
 use App\Enums\GradeLevel;
 use App\Models\LearningModule;
 use App\Models\Subject;
+use App\Services\Setup\AcademicCalendar;
 use Illuminate\Support\Collection;
 
 /**
@@ -41,7 +42,7 @@ final readonly class CompetencyCoverage
         return array_filter([
             'subject_id' => (int) $this->subject->getKey(),
             'grade_level' => $this->grade->value,
-            'quarter' => $this->quarter,
+            'quarter' => $this->quarter === null ? null : min($this->quarter, AcademicCalendar::TERMS_PER_YEAR),
             'competency_code' => $this->code,
             'learning_competency' => $this->learningCompetency,
         ], fn (mixed $value): bool => $value !== null && $value !== '');

@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\QuestionType;
+use App\Models\AcademicTerm;
 use App\Models\Classroom;
 use App\Models\Quiz;
 use App\Models\QuizAttempt;
@@ -51,7 +52,8 @@ describe('index', function () {
         $classroom = Classroom::factory()->create();
         $secondClassroom = Classroom::factory()->create(['subject_id' => $classroom->subject_id]);
         $student = User::factory()->student()->enrolledIn($classroom, $secondClassroom)->create();
-        $quiz = gameQuizIn($classroom, ['max_attempts' => 3], ['due_at' => '2026-12-05 17:00:00']);
+        $term = AcademicTerm::factory()->create(['name' => 'Term 2']);
+        $quiz = gameQuizIn($classroom, ['max_attempts' => 3, 'academic_term_id' => $term->id], ['due_at' => '2026-12-05 17:00:00']);
         $quiz->classrooms()->attach($secondClassroom, ['due_at' => '2026-12-01 17:00:00']);
         QuizQuestion::factory()->count(4)->for($quiz)->create();
         QuizAttempt::factory()->for($quiz)->create(['student_id' => $student->id]);
@@ -64,6 +66,7 @@ describe('index', function () {
             ->assertJsonPath('data.0.attempts_used', 1)
             ->assertJsonPath('data.0.attempts_left', 2)
             ->assertJsonPath('data.0.question_count', 4)
+            ->assertJsonPath('data.0.academic_term', 'Term 2')
             ->assertJsonPath('data.0.due_at', '2026-12-01T17:00:00+08:00');
     });
 });

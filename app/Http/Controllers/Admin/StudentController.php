@@ -16,6 +16,8 @@ use App\Services\StudentAccounts;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -107,8 +109,14 @@ class StudentController extends Controller
     /**
      * Show the learner's profile and game progress across every subject.
      */
-    public function show(User $student, LearnerProgressService $progress): View
+    public function show(Request $request, User $student, LearnerProgressService $progress): View|Response
     {
+        if ($request->headers->has('X-Learner-Progress')) {
+            return response()->view('admin.students.progress', ['summary' => $progress->summarize($student)])
+                ->header('X-Learner-Progress', '1')
+                ->header('Cache-Control', 'private, no-store');
+        }
+
         $student->load([
             'guardians' => fn (BelongsToMany $guardians): BelongsToMany => $guardians->orderBy('name')->orderBy('users.id'),
             'enrolledClassrooms' => fn (BelongsToMany $classrooms): BelongsToMany => $classrooms

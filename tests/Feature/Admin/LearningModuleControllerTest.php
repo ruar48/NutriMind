@@ -315,7 +315,7 @@ describe('store', function () {
         expect(LearningModule::query()->count())->toBe(0);
     })->with([
         'unknown grade' => [['grade_level' => 4], 'grade_level', 'The selected grade level is invalid.'],
-        'quarter too high' => [['quarter' => 5], 'quarter', 'The quarter field must be between 1 and 4.'],
+        'term too high' => [['quarter' => 4], 'quarter', 'The term field must be between 1 and 3.'],
         'long title' => [['title' => str_repeat('a', 151)], 'title', 'The title field must not be greater than 150 characters.'],
         'long world' => [['world_name' => str_repeat('a', 101)], 'world_name', 'The game world field must not be greater than 100 characters.'],
         'long description' => [['description' => str_repeat('a', 2001)], 'description', 'The description field must not be greater than 2000 characters.'],

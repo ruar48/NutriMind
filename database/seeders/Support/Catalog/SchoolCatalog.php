@@ -2,6 +2,8 @@
 
 namespace Database\Seeders\Support\Catalog;
 
+use App\Services\Setup\AcademicCalendar;
+
 /**
  * The school profile, calendar and subjects of the demo school.
  */
@@ -11,11 +13,6 @@ final class SchoolCatalog
      * The DepEd School ID of the demo school (also the first six digits of the LRNs it issued).
      */
     public const SCHOOL_ID = '136742';
-
-    /**
-     * The names of the four quarters, in sequence order.
-     */
-    public const QUARTER_NAMES = ['1st Quarter', '2nd Quarter', '3rd Quarter', '4th Quarter'];
 
     /**
      * The name of the active school year.
@@ -41,14 +38,14 @@ final class SchoolCatalog
             'school_head' => 'Dr. Erlinda M. Castillo',
             'school_email' => 'mabini.es@nutrimind.test',
             'school_phone' => '(02) 8941-2357',
-            'announcement' => 'Healthy Baon Week runs from November 9 to 20! Second Quarter quizzes close on November 27, and our Parent-Teacher Conference is on Saturday, November 28.',
+            'announcement' => 'Healthy Baon Week runs from November 9 to 20! Term 2 quizzes close on November 27, and our Parent-Teacher Conference is on Saturday, November 28.',
         ];
     }
 
     /**
-     * Get the school years and their quarters (first and last day of each quarter).
+     * Get the school years and their terms (first and last day of each term).
      *
-     * @return list<array{name: string, starts_on: string, ends_on: string, is_active: bool, quarters: list<array{0: string, 1: string}>}>
+     * @return list<array{name: string, starts_on: string, ends_on: string, is_active: bool, terms: list<array{0: string, 1: string}>}>
      */
     public static function schoolYears(): array
     {
@@ -58,7 +55,7 @@ final class SchoolCatalog
                 'starts_on' => '2025-06-16',
                 'ends_on' => '2026-03-31',
                 'is_active' => false,
-                'quarters' => [
+                'terms' => [
                     ['2025-06-16', '2025-08-22'],
                     ['2025-08-25', '2025-11-07'],
                     ['2025-11-10', '2026-01-30'],
@@ -67,15 +64,10 @@ final class SchoolCatalog
             ],
             [
                 'name' => self::ACTIVE_SCHOOL_YEAR,
-                'starts_on' => '2026-06-15',
-                'ends_on' => '2027-04-16',
+                'starts_on' => AcademicCalendar::DEPED_2026_TERMS[0][0],
+                'ends_on' => AcademicCalendar::DEPED_2026_TERMS[2][1],
                 'is_active' => true,
-                'quarters' => [
-                    ['2026-06-15', '2026-08-28'],
-                    ['2026-08-31', '2026-11-27'],
-                    ['2026-11-30', '2027-02-12'],
-                    ['2027-02-15', '2027-04-16'],
-                ],
+                'terms' => AcademicCalendar::DEPED_2026_TERMS,
             ],
         ];
     }

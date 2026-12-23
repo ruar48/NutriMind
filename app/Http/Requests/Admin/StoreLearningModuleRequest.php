@@ -39,7 +39,7 @@ class StoreLearningModuleRequest extends FormRequest
         return [
             'subject_id' => ['required', 'integer', $this->subjectRule()],
             'grade_level' => ['required', Rule::enum(GradeLevel::class)],
-            'quarter' => ['nullable', 'integer', 'between:1,4'],
+            'quarter' => ['nullable', 'integer', 'between:1,3'],
             'title' => ['required', 'string', 'max:150'],
             'world_name' => ['nullable', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:2000'],
@@ -60,6 +60,7 @@ class StoreLearningModuleRequest extends FormRequest
         return [
             'subject_id' => 'subject',
             'grade_level' => 'grade level',
+            'quarter' => 'term',
             'world_name' => 'game world',
             'competency_code' => 'competency code',
             'learning_competency' => 'learning competency',

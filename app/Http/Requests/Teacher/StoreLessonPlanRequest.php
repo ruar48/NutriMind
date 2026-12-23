@@ -66,7 +66,7 @@ class StoreLessonPlanRequest extends FormRequest
         return [
             'subject_id' => 'subject',
             'grade_level' => 'grade level',
-            'academic_term_id' => 'quarter',
+            'academic_term_id' => 'term',
             'learning_module_id' => 'learning module',
             'competency_code' => 'competency code',
             'learning_competency' => 'learning competency',
@@ -85,7 +85,7 @@ class StoreLessonPlanRequest extends FormRequest
     {
         return [
             'subject_id.in' => 'Choose one of your active subjects.',
-            'academic_term_id.exists' => 'Choose a quarter of the active school year.',
+            'academic_term_id.exists' => 'Choose a term of the active school year.',
             'learning_module_id.exists' => 'Choose a published module of the same subject and grade level.',
             'ends_on.after_or_equal' => 'The end date must be on or after the start date.',
         ];
@@ -102,7 +102,7 @@ class StoreLessonPlanRequest extends FormRequest
     }
 
     /**
-     * Get the rule the quarter must pass: a term of the active school year.
+     * Get the rule the term must pass: a term of the active school year.
      */
     protected function termRule(): Exists
     {

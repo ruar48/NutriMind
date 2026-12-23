@@ -116,14 +116,15 @@ it('stores the school profile, academic defaults and announcement as settings', 
     $this->assertDatabaseMissing('settings', ['key' => 'role_permissions']);
 });
 
-it('runs the 2026–2027 school year in its 2nd Quarter and keeps last year for history', function () {
+it('runs the 2026–2027 school year in Term 2 and keeps last year for history', function () {
     $this->seed();
 
     $previous = SchoolYear::query()->where('name', '2025–2026')->sole();
 
     expect(SchoolYear::current()->name)->toBe('2026–2027');
     expect(SchoolYear::query()->active()->count())->toBe(1);
-    expect(AcademicTerm::current()->name)->toBe('2nd Quarter');
+    expect(AcademicTerm::current()->name)->toBe('Term 2');
+    expect(SchoolYear::current()->terms()->count())->toBe(3);
     expect(AcademicTerm::query()->active()->count())->toBe(1);
     expect($previous->is_active)->toBeFalse();
     expect($previous->terms()->count())->toBe(4);

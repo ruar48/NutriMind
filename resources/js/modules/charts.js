@@ -316,8 +316,8 @@ const HANDLERS = {
     stacked: partsChart,
 };
 
-export default function boot() {
-    document.querySelectorAll('[data-chart]').forEach((chart) => {
+export default function boot(root = document) {
+    root.querySelectorAll('[data-chart]').forEach((chart) => {
         const payload = chart.querySelector('script[data-chart-data]');
         const handler = HANDLERS[chart.dataset.chart];
 

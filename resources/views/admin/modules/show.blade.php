@@ -7,7 +7,7 @@
     <x-page-header
         eyebrow="Learning module"
         :title="$module->title"
-        :description="collect([$module->world_name, $module->subject->name, $module->grade_level->label(), $module->quarter ? 'Quarter '.$module->quarter : null])->filter()->implode(' · ')"
+        :description="collect([$module->world_name, $module->subject->name, $module->grade_level->label(), $module->quarter ? 'Term '.$module->quarter : null])->filter()->implode(' · ')"
         :breadcrumbs="[['label' => 'Learning modules', 'url' => route('admin.modules.index')], ['label' => $module->title]]"
     >
         <x-slot:leading>
@@ -194,7 +194,7 @@
                 <x-definition-list>
                     <x-detail-row label="Subject" :value="$module->subject->name" />
                     <x-detail-row label="Grade level" :value="$module->grade_level->label()" />
-                    <x-detail-row label="Quarter" :value="$module->quarter ? 'Quarter '.$module->quarter : null" />
+                    <x-detail-row label="Term" :value="$module->quarter ? 'Term '.$module->quarter : null" />
                     <x-detail-row label="Game world" :value="$module->world_name" />
                     <x-detail-row label="Competency code">
                         @if ($module->competency_code)

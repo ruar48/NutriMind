@@ -51,7 +51,7 @@ class LearningModuleController extends Controller
         $filters = [
             'subject' => ListFilter::id($request, 'subject'),
             'grade' => ListFilter::enum($request, 'grade', GradeLevel::class),
-            'quarter' => ListFilter::choice($request, 'quarter', ['1', '2', '3', '4', 'none']),
+            'quarter' => ListFilter::choice($request, 'quarter', ['1', '2', '3', 'none']),
             'status' => ListFilter::choice($request, 'status', ['published', 'draft']),
             'search' => ListFilter::search($request),
         ];
@@ -221,7 +221,7 @@ class LearningModuleController extends Controller
         $validator = Validator::make($input, [
             'subject_id' => ['integer', 'exists:subjects,id,is_active,1'],
             'grade_level' => ['integer', 'in:'.implode(',', array_column(GradeLevel::cases(), 'value'))],
-            'quarter' => ['integer', 'between:1,4'],
+            'quarter' => ['integer', 'between:1,3'],
             'title' => ['string', 'max:150'],
             'world_name' => ['string', 'max:100'],
             'competency_code' => ['string', 'max:'.CompetencyCode::MAX_LENGTH],

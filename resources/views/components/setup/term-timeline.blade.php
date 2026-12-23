@@ -1,5 +1,5 @@
 {{--
-    Proportional calendar bar of a school year: one block per quarter placed by its dates, plus a "Today" marker
+    Proportional calendar bar of a school year: one block per term placed by its dates, plus a "Today" marker
     while the year is in session. Decorative for screen readers, which get the same facts as a sentence.
     Props: schoolYear (SchoolYear with `terms` loaded).
 --}}
@@ -45,7 +45,7 @@
 @endphp
 
 <div {{ $attributes->class('min-w-0') }} data-term-timeline>
-    <p class="sr-only">{{ $blocks->isEmpty() ? 'No quarters yet.' : 'Quarters: '.$summary.'.' }}</p>
+    <p class="sr-only">{{ $blocks->isEmpty() ? 'No terms yet.' : 'Terms: '.$summary.'.' }}</p>
 
     <div aria-hidden="true" @class(['pt-5' => $todayLeft !== null])>
         <div class="relative h-12 rounded-2xl bg-ink-50 ring-1 ring-ink-900/5 ring-inset dark:bg-white/3 dark:ring-white/8">
@@ -59,7 +59,7 @@
                     <span class="truncate">Q{{ $block['term']->sequence }}</span>
                 </div>
             @empty
-                <div class="absolute inset-0 grid place-items-center text-xs font-medium text-ink-500 dark:text-ink-400">No quarters yet</div>
+                <div class="absolute inset-0 grid place-items-center text-xs font-medium text-ink-500 dark:text-ink-400">No terms yet</div>
             @endforelse
 
             @if ($todayLeft !== null)
@@ -76,7 +76,7 @@
 
         @if ($blocks->isNotEmpty())
             <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-600 dark:text-ink-300">
-                @foreach (['current' => 'Current quarter', 'today' => 'Covers today, not current', 'upcoming' => 'Upcoming', 'ended' => 'Ended'] as $state => $legend)
+                @foreach (['current' => 'Current term', 'today' => 'Covers today, not current', 'upcoming' => 'Upcoming', 'ended' => 'Ended'] as $state => $legend)
                     @if ($blocks->contains('state', $state))
                         <li class="flex items-center gap-1.5">
                             <span @class(['size-3 rounded', $states[$state]['block']])></span>

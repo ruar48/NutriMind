@@ -35,9 +35,9 @@
         </x-form.section>
 
         <x-form.section title="Schedule" description="When you teach the lesson." columns="2">
-            <x-form.select name="academic_term_id" label="Quarter" :options="$termOptions" :value="$lessonPlan->academic_term_id" placeholder="No quarter"
-                :hint="$activeSchoolYear ? 'Quarters of School Year '.$activeSchoolYear->name.'.' : 'No school year is active yet, so no quarter can be chosen.'" optional />
-            <x-form.input name="week_number" type="number" label="Week" :value="$lessonPlan->week_number" min="1" max="12" prefix-icon="calendar-days" hint="Week of the quarter (1–12)." optional />
+            <x-form.select name="academic_term_id" label="Term" :options="$termOptions" :value="$lessonPlan->academic_term_id" placeholder="No term"
+                :hint="$activeSchoolYear ? 'Terms of School Year '.$activeSchoolYear->name.'.' : 'No school year is active yet, so no term can be chosen.'" optional />
+            <x-form.input name="week_number" type="number" label="Week" :value="$lessonPlan->week_number" min="1" max="12" prefix-icon="calendar-days" hint="Week of the term (1–12)." optional />
             <x-form.input name="starts_on" type="date" label="Starts on" :value="$lessonPlan->starts_on" optional />
             <x-form.input name="ends_on" type="date" label="Ends on" :value="$lessonPlan->ends_on" optional />
         </x-form.section>

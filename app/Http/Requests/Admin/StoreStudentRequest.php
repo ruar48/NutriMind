@@ -39,7 +39,7 @@ class StoreStudentRequest extends FormRequest
         return [
             ...$this->learnerRules(),
             'username' => $this->usernameRules(required: false),
-            'password' => ['nullable', 'string', Password::defaults(), 'confirmed'],
+            'password' => ['nullable', 'required_with:password_confirmation', 'string', 'max:255', Password::defaults(), 'confirmed'],
         ];
     }
 

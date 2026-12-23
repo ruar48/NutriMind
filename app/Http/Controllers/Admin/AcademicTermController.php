@@ -13,29 +13,31 @@ use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\View\View;
 
 /**
- * Quarters (academic terms) of a school year: add, edit and delete (administrator only, see SchoolYearController).
+ * Terms (academic terms) of a school year: add, edit and delete (administrator only, see SchoolYearController).
  */
 #[Middleware('role:admin')]
 class AcademicTermController extends Controller
 {
     /**
-     * Show the form for a new quarter, prefilled with the next number and the days after the last quarter.
+     * Show the form for a new term, prefilled with the next number and the days after the last term.
      */
     public function create(SchoolYear $schoolYear): View|RedirectResponse
     {
         $terms = $schoolYear->terms()->get();
 
-        if ($terms->count() >= AcademicCalendar::MAX_TERMS) {
+        $termCount = AcademicCalendar::termCount($schoolYear->starts_on);
+        $sequence = collect(range(1, $termCount))->diff($terms->pluck('sequence'))->first();
+
+        if ($sequence === null) {
             return redirect()->route('admin.school-years.show', $schoolYear)
-                ->with('error', "{$schoolYear->name} already has ".AcademicCalendar::MAX_TERMS.' quarters, the most a school year can have.');
+                ->with('error', "{$schoolYear->name} already has {$termCount} terms, the most this school year can have.");
         }
 
-        $sequence = min(AcademicCalendar::MAX_TERMS, ((int) $terms->max('sequence')) + 1);
         $lastTerm = $terms->sortBy(fn (AcademicTerm $term): string => $term->ends_on->format('Y-m-d'))->last();
         $startsOn = $lastTerm?->ends_on->copy()->addDay() ?? $schoolYear->starts_on->copy();
 
         $term = new AcademicTerm([
-            'name' => AcademicCalendar::quarterName($sequence),
+            'name' => AcademicCalendar::termName($sequence, $schoolYear->starts_on),
             'sequence' => $sequence,
             'starts_on' => $startsOn->lessThanOrEqualTo($schoolYear->ends_on) ? $startsOn : null,
             'ends_on' => $startsOn->lessThan($schoolYear->ends_on) ? $schoolYear->ends_on->copy() : null,
@@ -49,7 +51,7 @@ class AcademicTermController extends Controller
     }
 
     /**
-     * Add a quarter to the school year.
+     * Add a term to the school year.
      */
     public function store(StoreAcademicTermRequest $request, SchoolYear $schoolYear): RedirectResponse
     {
@@ -60,7 +62,7 @@ class AcademicTermController extends Controller
     }
 
     /**
-     * Show the form for editing a quarter.
+     * Show the form for editing a term.
      */
     public function edit(AcademicTerm $term): View
     {
@@ -74,7 +76,7 @@ class AcademicTermController extends Controller
     }
 
     /**
-     * Update a quarter's name, number and dates.
+     * Update a term's name, number and dates.
      */
     public function update(UpdateAcademicTermRequest $request, AcademicTerm $term): RedirectResponse
     {
@@ -85,13 +87,13 @@ class AcademicTermController extends Controller
     }
 
     /**
-     * Delete a quarter, unless it is the current one. Quizzes and lesson plans linked to it lose the link.
+     * Delete a term, unless it is the current one. Quizzes and lesson plans linked to it lose the link.
      */
     public function destroy(AcademicTerm $term): RedirectResponse
     {
         if ($term->is_active) {
             return redirect()->route('admin.school-years.show', $term->school_year_id)
-                ->with('error', "{$term->name} is the current quarter. Set another quarter as current first.");
+                ->with('error', "{$term->name} is the current term. Set another term as current first.");
         }
 
         $term->delete();

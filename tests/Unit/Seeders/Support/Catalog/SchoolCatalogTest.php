@@ -2,33 +2,35 @@
 
 use Database\Seeders\Support\Catalog\SchoolCatalog;
 
-it('runs the active school year from June 2026 to April 2027 with the 2nd Quarter around mid-November', function () {
+it('uses the official three-term calendar for school year 2026–2027', function () {
     $active = collect(SchoolCatalog::schoolYears())->firstWhere('is_active', true);
 
     expect($active['name'])->toBe('2026–2027');
-    expect(substr($active['starts_on'], 0, 7))->toBe('2026-06');
-    expect(substr($active['ends_on'], 0, 7))->toBe('2027-04');
-    expect($active['quarters'][1][0])->toBeLessThanOrEqual('2026-11-13');
-    expect($active['quarters'][1][1])->toBeGreaterThanOrEqual('2026-11-13');
+    expect($active['starts_on'])->toBe('2026-06-08');
+    expect($active['ends_on'])->toBe('2027-04-08');
+    expect($active['terms'])->toBe([
+        ['2026-06-08', '2026-09-15'],
+        ['2026-09-16', '2026-12-18'],
+        ['2027-01-04', '2027-04-08'],
+    ]);
 });
 
-it('splits every school year into four consecutive quarters inside its dates', function (array $schoolYear) {
-    expect($schoolYear['quarters'])->toHaveCount(4);
-    expect($schoolYear['quarters'][0][0])->toBe($schoolYear['starts_on']);
-    expect($schoolYear['quarters'][3][1])->toBe($schoolYear['ends_on']);
+it('keeps each term inside its school year without overlapping other terms', function (array $schoolYear) {
+    expect($schoolYear['terms'])->toHaveCount($schoolYear['is_active'] ? 3 : 4);
+    expect($schoolYear['terms'][0][0])->toBe($schoolYear['starts_on']);
+    expect(end($schoolYear['terms'])[1])->toBe($schoolYear['ends_on']);
 
-    foreach ($schoolYear['quarters'] as $index => [$startsOn, $endsOn]) {
+    foreach ($schoolYear['terms'] as $index => [$startsOn, $endsOn]) {
         expect($startsOn)->toBeLessThan($endsOn);
 
         if ($index > 0) {
-            expect($startsOn)->toBeGreaterThan($schoolYear['quarters'][$index - 1][1]);
+            expect($startsOn)->toBeGreaterThan($schoolYear['terms'][$index - 1][1]);
         }
     }
 })->with(fn (): array => array_map(fn (array $schoolYear): array => [$schoolYear], array_column(SchoolCatalog::schoolYears(), null, 'name')));
 
 it('keeps only one school year active', function () {
     expect(collect(SchoolCatalog::schoolYears())->where('is_active', true))->toHaveCount(1);
-    expect(count(SchoolCatalog::QUARTER_NAMES))->toBe(4);
 });
 
 it('describes a plausible Philippine public school', function () {

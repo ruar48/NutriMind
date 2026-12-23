@@ -26,7 +26,7 @@
                 data-code="{{ $module->competency_code }}"
                 data-competency="{{ $module->learning_competency }}"
                 @selected($selectedValue === (string) $module->id)
-            >{{ $module->quarter ? 'Q'.$module->quarter.' · ' : '' }}{{ $module->title }}{{ $module->is_published ? '' : ' (draft)' }}</option>
+            >{{ $module->quarter ? 'Term '.$module->quarter.' · ' : '' }}{{ $module->title }}{{ $module->is_published ? '' : ' (draft)' }}</option>
         @endforeach
     </optgroup>
 @endforeach

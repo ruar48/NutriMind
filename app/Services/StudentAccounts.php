@@ -9,6 +9,7 @@ use App\Models\Classroom;
 use App\Models\User;
 use DateTimeInterface;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 
@@ -82,7 +83,7 @@ class StudentAccounts
             $student = new User([
                 'name' => $name,
                 'username' => filled($attributes['username'] ?? null) ? trim((string) $attributes['username']) : $this->generateUsername($name),
-                'password' => $plainPassword,
+                'password' => Hash::make($plainPassword),
             ]);
             $student->role = UserRole::Student;
             $student->save();

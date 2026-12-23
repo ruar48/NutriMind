@@ -46,7 +46,7 @@ class LearningModuleFactory extends Factory
         return [
             'subject_id' => Subject::factory(),
             'grade_level' => fake()->randomElement(GradeLevel::cases()),
-            'quarter' => fake()->numberBetween(1, 4),
+            'quarter' => fake()->numberBetween(1, 3),
             'title' => $module['title'],
             'world_name' => fake()->randomElement(self::WORLDS),
             'description' => fake()->sentence(12),

@@ -13,7 +13,7 @@
         'sublabel' => implode(' · ', array_filter([
             $row['module']->grade_level->label(),
             $row['module']->subject->name,
-            $row['module']->quarter ? 'Q'.$row['module']->quarter : null,
+            $row['module']->quarter ? 'Term '.$row['module']->quarter : null,
             trans_choice(':count learner|:count learners', $row['learners']),
         ])),
         'value' => $row['averageScore'],

@@ -25,10 +25,10 @@
     ];
 
     $features = [
-        ['icon' => 'map', 'tone' => 'bg-leaf-50 text-leaf-700 ring-leaf-600/15 dark:bg-leaf-400/10 dark:text-leaf-300 dark:ring-leaf-400/20', 'title' => 'Game worlds', 'text' => 'Learning modules become worlds to explore, each aligned to Grade 5–6 health competencies and quarters.'],
+        ['icon' => 'map', 'tone' => 'bg-leaf-50 text-leaf-700 ring-leaf-600/15 dark:bg-leaf-400/10 dark:text-leaf-300 dark:ring-leaf-400/20', 'title' => 'Game worlds', 'text' => 'Learning modules become worlds to explore, each aligned to Grade 5–6 health competencies and terms.'],
         ['icon' => 'flag', 'tone' => 'bg-carrot-50 text-carrot-700 ring-carrot-600/15 dark:bg-carrot-400/10 dark:text-carrot-300 dark:ring-carrot-400/20', 'title' => 'Missions', 'text' => 'Story, daily and weekly missions reward healthy choices with points, levels and badges.'],
         ['icon' => 'clipboard-check', 'tone' => 'bg-grape-50 text-grape-700 ring-grape-600/15 dark:bg-grape-400/10 dark:text-grape-300 dark:ring-grape-400/20', 'title' => 'Quizzes', 'text' => 'Teachers publish reviewed quizzes with images and videos — results arrive even after offline play syncs.'],
-        ['icon' => 'chart-line', 'tone' => 'bg-sky-50 text-sky-700 ring-sky-600/15 dark:bg-sky-400/10 dark:text-sky-300 dark:ring-sky-400/20', 'title' => 'Analytics', 'text' => 'Trends, DepEd score bands and at-risk alerts for every class, subject and quarter.'],
+        ['icon' => 'chart-line', 'tone' => 'bg-sky-50 text-sky-700 ring-sky-600/15 dark:bg-sky-400/10 dark:text-sky-300 dark:ring-sky-400/20', 'title' => 'Analytics', 'text' => 'Trends, DepEd score bands and at-risk alerts for every class, subject and term.'],
         ['icon' => 'messages-square', 'tone' => 'bg-berry-50 text-berry-700 ring-berry-600/15 dark:bg-berry-400/10 dark:text-berry-300 dark:ring-berry-400/20', 'title' => 'Parent forum', 'text' => 'A moderated space where families and teachers share ideas for healthier homes.'],
     ];
 @endphp

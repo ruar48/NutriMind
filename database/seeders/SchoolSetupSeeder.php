@@ -6,6 +6,8 @@ use App\Models\AcademicTerm;
 use App\Models\SchoolYear;
 use App\Models\Subject;
 use App\Services\Settings;
+use App\Services\Setup\AcademicCalendar;
+use Carbon\CarbonImmutable;
 use Database\Seeders\Support\BulkInsert;
 use Database\Seeders\Support\Catalog\SchoolCatalog;
 use Database\Seeders\Support\DemoClock;
@@ -13,7 +15,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Arr;
 
 /**
- * Seeds the school profile, the academic defaults, the school years with their quarters and the subjects.
+ * Seeds the school profile, academic defaults, school years with their terms and subjects.
  */
 class SchoolSetupSeeder extends Seeder
 {
@@ -42,7 +44,7 @@ class SchoolSetupSeeder extends Seeder
     }
 
     /**
-     * Seed the school years and their quarters; the active quarter is the active year's quarter that started last.
+     * Seed the school years and their terms; the active term is the active year's term that started last.
      */
     private function seedSchoolYears(DemoClock $clock): void
     {
@@ -62,12 +64,12 @@ class SchoolSetupSeeder extends Seeder
         $terms = [];
 
         foreach ($schoolYears as $schoolYear) {
-            $activeSequence = $schoolYear['is_active'] ? $this->activeSequence($schoolYear['quarters'], $today) : null;
+            $activeSequence = $schoolYear['is_active'] ? $this->activeSequence($schoolYear['terms'], $today) : null;
 
-            foreach ($schoolYear['quarters'] as $index => [$startsOn, $endsOn]) {
+            foreach ($schoolYear['terms'] as $index => [$startsOn, $endsOn]) {
                 $terms[] = [
                     'school_year_id' => $schoolYearIds[$schoolYear['name']],
-                    'name' => SchoolCatalog::QUARTER_NAMES[$index],
+                    'name' => AcademicCalendar::termName($index + 1, CarbonImmutable::parse($schoolYear['starts_on'])),
                     'sequence' => $index + 1,
                     'starts_on' => $startsOn,
                     'ends_on' => $endsOn,
@@ -82,15 +84,15 @@ class SchoolSetupSeeder extends Seeder
     }
 
     /**
-     * Get the sequence of the quarter that started last on or before today (the first quarter before the year starts).
+     * Get the sequence of the term that started last on or before today (the first term before the year starts).
      *
-     * @param  list<array{0: string, 1: string}>  $quarters
+     * @param  list<array{0: string, 1: string}>  $terms
      */
-    private function activeSequence(array $quarters, string $today): int
+    private function activeSequence(array $terms, string $today): int
     {
         $sequence = 1;
 
-        foreach ($quarters as $index => [$startsOn]) {
+        foreach ($terms as $index => [$startsOn]) {
             if ($startsOn <= $today) {
                 $sequence = $index + 1;
             }

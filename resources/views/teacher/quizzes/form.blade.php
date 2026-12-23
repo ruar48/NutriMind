@@ -66,7 +66,7 @@
                     </optgroup>
                 @endforeach
             </x-form.select>
-            <x-form.select name="academic_term_id" label="Quarter" :options="$termOptions" :value="$quiz->academic_term_id" placeholder="No quarter" :hint="$termOptions === [] ? 'No school year is active yet.' : null" optional />
+            <x-form.select name="academic_term_id" label="Term" :options="$termOptions" :value="$quiz->academic_term_id" placeholder="No term" :hint="$termOptions === [] ? 'No school year is active yet.' : null" optional />
             <x-form.textarea name="instructions" label="Instructions" :value="$quiz->instructions" :max-length="2000" rows="4" placeholder="Read each question carefully and choose the best answer." optional class="col-span-full" />
         </x-form.section>
 

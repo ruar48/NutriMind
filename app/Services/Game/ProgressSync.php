@@ -47,6 +47,8 @@ class ProgressSync
     public function sync(User $student, array $save): array
     {
         return DB::transaction(function () use ($student, $save): array {
+            $student->studentProfile()->lockForUpdate()->first();
+
             $ignoredMissions = $this->syncMissions($student, $save['missions'] ?? []);
             $ignoredRewards = $this->syncRewards($student, $save['collectedRewards'] ?? []);
             $storedRuns = $this->syncMindChallengeRuns($student, $save['mindChallengeRuns'] ?? []);

@@ -45,7 +45,7 @@ class SchoolOverview
     }
 
     /**
-     * Get the setup steps the school needs before learners can play: an active school year and quarter, an
+     * Get the setup steps the school needs before learners can play: an active school year and term, an
      * active subject, every active teacher assigned a subject and every active learner in a non-archived classroom.
      *
      * Each step links to the page that completes it; done is false while the step is missing.
@@ -70,7 +70,7 @@ class SchoolOverview
                 'key' => 'school-year',
                 'title' => 'Activate a school year',
                 'description' => $schoolYear === null
-                    ? 'No school year is active. Classrooms and quarters belong to the active school year.'
+                    ? 'No school year is active. Classrooms and terms belong to the active school year.'
                     : 'SY '.$schoolYear->name.' is active.',
                 'done' => $schoolYear !== null,
                 'action' => 'Set up school years',
@@ -78,12 +78,12 @@ class SchoolOverview
             ],
             [
                 'key' => 'quarter',
-                'title' => 'Activate the current quarter',
+                'title' => 'Activate the current term',
                 'description' => $currentTerm === null
-                    ? 'No quarter of the active school year is active. Quizzes and lesson plans are grouped by quarter.'
+                    ? 'No term of the active school year is active. Quizzes and lesson plans are grouped by term.'
                     : $currentTerm->name.' is active.',
                 'done' => $currentTerm !== null,
-                'action' => 'Manage quarters',
+                'action' => 'Manage terms',
                 'url' => $schoolYear === null ? route('admin.school-years.index') : route('admin.school-years.show', $schoolYear),
             ],
             [

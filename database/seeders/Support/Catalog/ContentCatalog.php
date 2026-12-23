@@ -88,7 +88,7 @@ final class ContentCatalog
                 ]),
             self::module('H6N-IIIa-1', 'HEALTH', 6, 3, 4, 'Food Safety Squad', 'Clean Cuisine Castle', 'food safety',
                 'Applies the four steps to food safety (clean, separate, cook and chill) at home and in school.',
-                'Coming in the 3rd Quarter: join the Food Safety Squad and keep the castle kitchen free from germs.', [
+                'In Term 3, join the Food Safety Squad and keep the castle kitchen free from germs.', [
                     ['Clean, Separate, Cook, Chill', 'lesson', 10, 'The four steps that keep food safe from the market to the table.'],
                     ['Germ Busters', 'mini_game', 15, 'Stop germs from spreading in a busy kitchen.'],
                     ['Safe or Unsafe?', 'practice', 10, 'Decide whether each kitchen habit keeps food safe.'],

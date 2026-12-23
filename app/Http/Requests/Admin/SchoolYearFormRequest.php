@@ -89,12 +89,12 @@ abstract class SchoolYearFormRequest extends FormRequest
             'starts_on' => 'start date',
             'ends_on' => 'end date',
             'make_active' => 'make active',
-            'create_quarters' => 'create quarters',
+            'create_quarters' => 'create terms',
         ];
     }
 
     /**
-     * Get the checks that compare the dates with the other school years and with this year's quarters.
+     * Get the checks that compare the dates with the other school years and with this year's terms.
      *
      * @return list<Closure(Validator): void>
      */
@@ -132,17 +132,19 @@ abstract class SchoolYearFormRequest extends FormRequest
     }
 
     /**
-     * Keep the existing quarters inside the new dates, and make sure a new set of quarters fits.
+     * Keep the existing terms inside the new dates, and make sure a new set of terms fits.
      */
     private function checkQuarters(Validator $validator, Carbon $startsOn, Carbon $endsOn): void
     {
         $terms = $this->schoolYear()?->terms()->get() ?? collect();
 
         if ($this->boolean('create_quarters')) {
+            $termCount = AcademicCalendar::termCount($startsOn);
+
             if ($terms->isNotEmpty()) {
-                $validator->errors()->add('create_quarters', 'This school year already has quarters. Add or edit them on the school year page.');
-            } elseif ((int) $startsOn->diffInDays($endsOn) + 1 < AcademicCalendar::QUARTERS_PER_YEAR) {
-                $validator->errors()->add('ends_on', 'A school year must be at least 4 days long to split it into quarters.');
+                $validator->errors()->add('create_quarters', 'This school year already has terms. Add or edit them on the school year page.');
+            } elseif ((int) $startsOn->diffInDays($endsOn) + 1 < $termCount) {
+                $validator->errors()->add('ends_on', "A school year must be at least {$termCount} days long to split it into terms.");
             }
         }
 
@@ -150,11 +152,11 @@ abstract class SchoolYearFormRequest extends FormRequest
         $endingLater = $terms->filter(fn (AcademicTerm $term): bool => $term->ends_on->format('Y-m-d') > $endsOn->format('Y-m-d'));
 
         if ($startingEarlier->isNotEmpty()) {
-            $validator->errors()->add('starts_on', 'These quarters start before the new start date: '.$startingEarlier->pluck('name')->join(', ').'. Edit or delete them first.');
+            $validator->errors()->add('starts_on', 'These terms start before the new start date: '.$startingEarlier->pluck('name')->join(', ').'. Edit or delete them first.');
         }
 
         if ($endingLater->isNotEmpty()) {
-            $validator->errors()->add('ends_on', 'These quarters end after the new end date: '.$endingLater->pluck('name')->join(', ').'. Edit or delete them first.');
+            $validator->errors()->add('ends_on', 'These terms end after the new end date: '.$endingLater->pluck('name')->join(', ').'. Edit or delete them first.');
         }
     }
 }

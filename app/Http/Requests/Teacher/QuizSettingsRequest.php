@@ -43,7 +43,7 @@ abstract class QuizSettingsRequest extends FormRequest
     abstract protected function allowedSubjectIds(): array;
 
     /**
-     * Get the quarter ids the quiz may use.
+     * Get the term ids the quiz may use.
      *
      * @return list<int>
      */
@@ -126,7 +126,7 @@ abstract class QuizSettingsRequest extends FormRequest
         return [
             'subject_id.in' => 'Choose one of your active subjects.',
             'learning_module_id.exists' => 'Choose a learning module of the selected subject and grade.',
-            'academic_term_id.in' => 'Choose a quarter of the current school year.',
+            'academic_term_id.in' => 'Choose a term of the current school year.',
             'classroom_ids.list' => 'Choose the classrooms from the list.',
             'classroom_ids.*.integer' => 'Choose the classrooms from the list.',
             'classroom_ids.*.in' => 'Choose only your active classrooms of the selected subject and grade.',
@@ -146,7 +146,7 @@ abstract class QuizSettingsRequest extends FormRequest
             'subject_id' => 'subject',
             'grade_level' => 'grade level',
             'learning_module_id' => 'learning module',
-            'academic_term_id' => 'quarter',
+            'academic_term_id' => 'term',
             'time_limit_minutes' => 'time limit',
             'passing_score' => 'passing score',
             'max_attempts' => 'attempts allowed',

@@ -32,7 +32,7 @@
         :reset-url="route('teacher.lesson-plans.index')"
     >
         <x-form.select name="subject" label="Subject" hide-label placeholder="All subjects" :options="$subjectOptions" :value="$filters['subject']" :old="false" class="sm:w-44" />
-        <x-form.select name="term" label="Quarter" hide-label placeholder="Any quarter" :options="$termOptions" :value="$filters['term']" :old="false" class="sm:w-44" />
+        <x-form.select name="term" label="Term" hide-label placeholder="Any term" :options="$termOptions" :value="$filters['term']" :old="false" class="sm:w-44" />
         <x-form.select name="status" label="Status" hide-label placeholder="Any status" :options="\App\Enums\LessonPlanStatus::options()" :value="$filters['status']" :old="false" class="sm:w-36" />
         <x-form.select name="alignment" label="Alignment" hide-label placeholder="Any alignment" :options="['aligned' => 'Aligned', 'unaligned' => 'Not aligned']" :value="$filters['alignment']" :old="false" class="sm:w-40" />
     </x-filter-bar>
@@ -40,7 +40,7 @@
     @if ($lessonPlans->isEmpty())
         @if ($isFiltered)
             <x-empty-state variant="card" illustration="search" title="No lesson plans match your filters"
-                description="Try another subject, quarter or status, or clear the filters.">
+                description="Try another subject, term or status, or clear the filters.">
                 <x-slot:actions>
                     <x-button variant="secondary" icon="rotate-ccw" :href="route('teacher.lesson-plans.index')">Clear filters</x-button>
                 </x-slot:actions>
@@ -59,7 +59,7 @@
                 <x-table.th>Lesson</x-table.th>
                 <x-table.th>Subject</x-table.th>
                 <x-table.th>Grade</x-table.th>
-                <x-table.th>Quarter</x-table.th>
+                <x-table.th>Term</x-table.th>
                 <x-table.th>Dates</x-table.th>
                 <x-table.th>Status</x-table.th>
                 <x-table.th>Game content</x-table.th>

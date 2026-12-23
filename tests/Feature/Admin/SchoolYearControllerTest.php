@@ -23,7 +23,7 @@ describe('index', function () {
             ->assertForbidden();
     })->with(['teacher', 'parent', 'student']);
 
-    it('lists the school years newest first with their quarter and classroom counts', function () {
+    it('lists the school years newest first with their term and classroom counts', function () {
         $previous = SchoolYear::factory()->create(['name' => '2025–2026', 'starts_on' => '2025-06-16', 'ends_on' => '2026-03-31']);
         $current = SchoolYear::factory()->active()->create(['name' => '2026–2027', 'starts_on' => '2026-06-15', 'ends_on' => '2027-04-16']);
         $next = SchoolYear::factory()->create(['name' => '2027–2028', 'starts_on' => '2027-06-14', 'ends_on' => '2028-04-14']);
@@ -46,16 +46,16 @@ describe('index', function () {
             ->and($rows[$next->id])->terms_count->toBe(0);
     });
 
-    it('spotlights the active school year with its current quarter and calendar', function () {
+    it('spotlights the active school year with its current term and calendar', function () {
         $schoolYear = SchoolYear::factory()->active()->create(['name' => '2026–2027', 'starts_on' => '2026-06-15', 'ends_on' => '2027-04-16']);
-        AcademicTerm::factory()->for($schoolYear)->create(['name' => '1st Quarter', 'sequence' => 1, 'starts_on' => '2026-06-15', 'ends_on' => '2026-08-28']);
-        AcademicTerm::factory()->for($schoolYear)->active()->create(['name' => '2nd Quarter', 'sequence' => 2, 'starts_on' => '2026-08-31', 'ends_on' => '2026-11-27']);
+        AcademicTerm::factory()->for($schoolYear)->create(['name' => 'Term 1', 'sequence' => 1, 'starts_on' => '2026-06-15', 'ends_on' => '2026-08-28']);
+        AcademicTerm::factory()->for($schoolYear)->active()->create(['name' => 'Term 2', 'sequence' => 2, 'starts_on' => '2026-08-31', 'ends_on' => '2026-11-27']);
 
         $this->actingAs($this->admin)
             ->get(route('admin.school-years.index'))
             ->assertOk()
             ->assertSee('data-active-school-year="'.$schoolYear->id.'"', false)
-            ->assertSeeText('2nd Quarter is current')
+            ->assertSeeText('Term 2 is current')
             ->assertSee('data-term-block="current"', false)
             ->assertSee('data-term-block="ended"', false)
             ->assertSee('data-term-today', false)
@@ -149,7 +149,7 @@ describe('index', function () {
 });
 
 describe('create', function () {
-    it('shows the form with four quarters selected and activation off', function () {
+    it('shows the form with three terms selected and activation off', function () {
         SchoolYear::factory()->active()->create(['name' => '2026–2027']);
 
         $response = $this->actingAs($this->admin)->get(route('admin.school-years.create'));
@@ -171,7 +171,7 @@ describe('create', function () {
 });
 
 describe('store', function () {
-    it('creates a school year split into four equal quarters', function () {
+    it('creates a school year split into three terms', function () {
         $response = $this->actingAs($this->admin)->post(route('admin.school-years.store'), [
             'name' => '2027–2028',
             'starts_on' => '2027-01-01',
@@ -183,21 +183,20 @@ describe('store', function () {
         $schoolYear = SchoolYear::query()->sole();
         $response->assertRedirectToRoute('admin.school-years.show', $schoolYear)
             ->assertSessionHasNoErrors()
-            ->assertSessionHas('status', '2027–2028 was created with 4 quarters.');
+            ->assertSessionHas('status', '2027–2028 was created with 3 terms.');
         expect($schoolYear)->name->toBe('2027–2028')->is_active->toBeFalse()
             ->and($schoolYear->starts_on->toDateString())->toBe('2027-01-01')
             ->and($schoolYear->ends_on->toDateString())->toBe('2027-12-31')
             ->and($schoolYear->terms->map(fn (AcademicTerm $term): array => [
                 $term->sequence, $term->name, $term->starts_on->toDateString(), $term->ends_on->toDateString(), $term->is_active,
             ])->all())->toBe([
-                [1, '1st Quarter', '2027-01-01', '2027-04-02', false],
-                [2, '2nd Quarter', '2027-04-03', '2027-07-02', false],
-                [3, '3rd Quarter', '2027-07-03', '2027-10-01', false],
-                [4, '4th Quarter', '2027-10-02', '2027-12-31', false],
+                [1, 'Term 1', '2027-01-01', '2027-05-02', false],
+                [2, 'Term 2', '2027-05-03', '2027-09-01', false],
+                [3, 'Term 3', '2027-09-02', '2027-12-31', false],
             ]);
     });
 
-    it('creates a school year without quarters', function () {
+    it('creates a school year without terms', function () {
         $this->actingAs($this->admin)
             ->post(route('admin.school-years.store'), [
                 'name' => '2027–2028',
@@ -205,7 +204,7 @@ describe('store', function () {
                 'ends_on' => '2028-04-14',
                 'create_quarters' => '0',
             ])
-            ->assertSessionHas('status', '2027–2028 was created. Add its quarters next.');
+            ->assertSessionHas('status', '2027–2028 was created. Add its terms next.');
 
         expect(SchoolYear::query()->sole()->terms)->toBeEmpty();
     });
@@ -220,7 +219,7 @@ describe('store', function () {
         expect(SchoolYear::query()->sole()->name)->toBe('2027–2028');
     })->with(['hyphen' => '2027-2028', 'spaced hyphen' => ' 2027 - 2028 ', 'em dash' => '2027—2028']);
 
-    it('makes the new school year active and opens the quarter that covers today', function () {
+    it('makes the new school year active and opens the term that covers today', function () {
         $this->travelTo('2027-05-10 08:00:00');
         $previous = SchoolYear::factory()->active()->create(['starts_on' => '2026-06-15', 'ends_on' => '2027-04-16']);
         $previousTerm = AcademicTerm::factory()->for($previous)->active()->create();
@@ -233,16 +232,16 @@ describe('store', function () {
                 'create_quarters' => '1',
                 'make_active' => '1',
             ])
-            ->assertSessionHas('status', '2027 Calendar was created with 4 quarters. It is now the active school year, and 1st Quarter is the current quarter.');
+            ->assertSessionHas('status', '2027 Calendar was created with 3 terms. It is now the active school year, and Term 1 is the current term.');
 
         $schoolYear = SchoolYear::query()->where('name', '2027 Calendar')->sole();
         expect($schoolYear->is_active)->toBeTrue()
             ->and($previous->refresh()->is_active)->toBeFalse()
             ->and($previousTerm->refresh()->is_active)->toBeFalse()
-            ->and($schoolYear->terms->where('is_active', true)->pluck('name')->all())->toBe(['1st Quarter']);
+            ->and($schoolYear->terms->where('is_active', true)->pluck('name')->all())->toBe(['Term 1']);
     });
 
-    it('explains that no quarter is current when the new active year has not started', function () {
+    it('explains that no term is current when the new active year has not started', function () {
         $this->actingAs($this->admin)
             ->post(route('admin.school-years.store'), [
                 'name' => '2027–2028',
@@ -251,7 +250,7 @@ describe('store', function () {
                 'create_quarters' => '1',
                 'make_active' => '1',
             ])
-            ->assertSessionHas('status', '2027–2028 was created with 4 quarters. It is now the active school year. No quarter covers today, so choose the current quarter.');
+            ->assertSessionHas('status', '2027–2028 was created with 3 terms. It is now the active school year. No term covers today, so choose the current term.');
 
         expect(AcademicTerm::query()->where('is_active', true)->exists())->toBeFalse();
     });
@@ -290,7 +289,7 @@ describe('store', function () {
         'end before start' => [['ends_on' => '2030-06-01'], 'ends_on', 'The end date must be after the start date.'],
         'end on the start day' => [['ends_on' => '2030-06-17'], 'ends_on', 'The end date must be after the start date.'],
         'non-boolean activation' => [['make_active' => 'yes please'], 'make_active', 'The make active field must be true or false.'],
-        'non-boolean quarters' => [['create_quarters' => 'maybe'], 'create_quarters', 'The create quarters field must be true or false.'],
+        'non-boolean terms' => [['create_quarters' => 'maybe'], 'create_quarters', 'The create terms field must be true or false.'],
     ]);
 
     it('refuses dates that overlap another school year', function (string $startsOn, string $endsOn, string $field) {
@@ -318,10 +317,10 @@ describe('store', function () {
         expect(SchoolYear::query()->count())->toBe(2);
     });
 
-    it('needs at least four days to create quarters', function () {
+    it('needs at least three days to create terms', function () {
         $this->actingAs($this->admin)
-            ->post(route('admin.school-years.store'), ['name' => 'Short', 'starts_on' => '2030-06-01', 'ends_on' => '2030-06-03', 'create_quarters' => '1'])
-            ->assertSessionHasErrors(['ends_on' => 'A school year must be at least 4 days long to split it into quarters.']);
+            ->post(route('admin.school-years.store'), ['name' => 'Short', 'starts_on' => '2030-06-01', 'ends_on' => '2030-06-02', 'create_quarters' => '1'])
+            ->assertSessionHasErrors(['ends_on' => 'A school year must be at least 3 days long to split it into terms.']);
     });
 
     it('never takes the active flag from the payload', function () {
@@ -344,11 +343,11 @@ describe('store', function () {
 });
 
 describe('show', function () {
-    it('shows the quarters timeline, classrooms by grade and enrolled learners', function () {
+    it('shows the terms timeline, classrooms by grade and enrolled learners', function () {
         $schoolYear = SchoolYear::factory()->active()->create(['name' => '2026–2027', 'starts_on' => '2026-06-15', 'ends_on' => '2027-04-16']);
-        AcademicTerm::factory()->for($schoolYear)->create(['name' => '2nd Quarter', 'sequence' => 2, 'starts_on' => '2026-08-31', 'ends_on' => '2026-11-27', 'is_active' => true]);
-        AcademicTerm::factory()->for($schoolYear)->create(['name' => '1st Quarter', 'sequence' => 1, 'starts_on' => '2026-06-15', 'ends_on' => '2026-08-28']);
-        AcademicTerm::factory()->for($schoolYear)->create(['name' => '3rd Quarter', 'sequence' => 3, 'starts_on' => '2026-11-30', 'ends_on' => '2027-02-12']);
+        AcademicTerm::factory()->for($schoolYear)->create(['name' => 'Term 2', 'sequence' => 2, 'starts_on' => '2026-08-31', 'ends_on' => '2026-11-27', 'is_active' => true]);
+        AcademicTerm::factory()->for($schoolYear)->create(['name' => 'Term 1', 'sequence' => 1, 'starts_on' => '2026-06-15', 'ends_on' => '2026-08-28']);
+        AcademicTerm::factory()->for($schoolYear)->create(['name' => 'Term 3', 'sequence' => 3, 'starts_on' => '2026-11-30', 'ends_on' => '2027-02-12']);
         $gradeFive = Classroom::factory()->for($schoolYear)->create(['grade_level' => GradeLevel::Five]);
         Classroom::factory()->for($schoolYear)->archived()->create(['grade_level' => GradeLevel::Five]);
         $gradeSix = Classroom::factory()->for($schoolYear)->create(['grade_level' => GradeLevel::Six]);
@@ -361,29 +360,29 @@ describe('show', function () {
 
         $response->assertOk()
             ->assertViewIs('admin.school-years.show')
-            ->assertSeeInOrder(['1st Quarter', '2nd Quarter', '3rd Quarter'])
+            ->assertSeeInOrder(['Term 1', 'Term 2', 'Term 3'])
             ->assertSee('data-term-status="ended"', false)
             ->assertSee('data-term-status="current"', false)
             ->assertSee('data-term-status="upcoming"', false)
-            ->assertSee(route('admin.school-years.terms.create', $schoolYear), false)
-            ->assertSee(route('admin.terms.activation.update', AcademicTerm::query()->where('name', '3rd Quarter')->sole()), false);
+            ->assertDontSee(route('admin.school-years.terms.create', $schoolYear), false)
+            ->assertSee(route('admin.terms.activation.update', AcademicTerm::query()->where('name', 'Term 3')->sole()), false);
         expect($response->viewData('learnersCount'))->toBe(2)
             ->and($response->viewData('classroomsByGrade')->map(fn (array $row): array => [$row['grade'], $row['total'], $row['open']])->all())
             ->toBe([[GradeLevel::Five, 2, 1], [GradeLevel::Six, 1, 1]]);
     });
 
-    it('offers to add or split quarters when there are none', function () {
+    it('offers to add or split terms when there are none', function () {
         $schoolYear = SchoolYear::factory()->create();
 
         $this->actingAs($this->admin)
             ->get(route('admin.school-years.show', $schoolYear))
             ->assertOk()
-            ->assertSeeText('No quarters yet')
+            ->assertSeeText('No terms yet')
             ->assertSee(route('admin.school-years.edit', [$schoolYear, 'quarters' => 1]), false)
             ->assertSeeText('No classrooms yet');
     });
 
-    it('hides quarter activation while the school year is not active', function () {
+    it('hides term activation while the school year is not active', function () {
         $schoolYear = SchoolYear::factory()->create();
         $term = AcademicTerm::factory()->for($schoolYear)->create();
 
@@ -392,12 +391,12 @@ describe('show', function () {
             ->assertOk()
             ->assertDontSee(route('admin.terms.activation.update', $term), false)
             ->assertSee(route('admin.school-years.activation.update', $schoolYear), false)
-            ->assertSeeText('Activate this school year to choose its current quarter');
+            ->assertSeeText('Activate this school year to choose its current term');
     });
 
-    it('disables adding a ninth quarter', function () {
-        $schoolYear = SchoolYear::factory()->create();
-        AcademicTerm::factory()->for($schoolYear)->count(8)->create();
+    it('disables adding a fourth term', function () {
+        $schoolYear = SchoolYear::factory()->create(['starts_on' => '2027-06-14', 'ends_on' => '2028-04-14']);
+        AcademicTerm::factory()->for($schoolYear)->count(3)->create();
 
         $response = $this->actingAs($this->admin)->get(route('admin.school-years.show', $schoolYear));
 
@@ -411,7 +410,7 @@ describe('show', function () {
 });
 
 describe('edit', function () {
-    it('shows the current values and offers quarters only while there are none', function () {
+    it('shows the current values and offers terms only while there are none', function () {
         $schoolYear = SchoolYear::factory()->create(['name' => '2027–2028', 'starts_on' => '2027-06-14', 'ends_on' => '2028-04-14']);
 
         $response = $this->actingAs($this->admin)->get(route('admin.school-years.edit', [$schoolYear, 'quarters' => 1]));
@@ -428,7 +427,7 @@ describe('edit', function () {
         $this->get(route('admin.school-years.edit', $schoolYear))
             ->assertOk()
             ->assertDontSee('name="create_quarters"', false)
-            ->assertSeeText('This school year has 1 quarter');
+            ->assertSeeText('This school year has 1 term');
     });
 
     it('does not offer activation for the active school year', function () {
@@ -464,17 +463,17 @@ describe('update', function () {
             ->assertSessionHasNoErrors();
     });
 
-    it('lists the quarters that would fall outside the new dates', function () {
+    it('lists the terms that would fall outside the new dates', function () {
         $schoolYear = SchoolYear::factory()->create(['starts_on' => '2027-06-14', 'ends_on' => '2028-04-14']);
-        AcademicTerm::factory()->for($schoolYear)->create(['name' => '1st Quarter', 'sequence' => 1, 'starts_on' => '2027-06-14', 'ends_on' => '2027-08-27']);
-        AcademicTerm::factory()->for($schoolYear)->create(['name' => '2nd Quarter', 'sequence' => 2, 'starts_on' => '2027-08-30', 'ends_on' => '2027-11-26']);
-        AcademicTerm::factory()->for($schoolYear)->create(['name' => '4th Quarter', 'sequence' => 4, 'starts_on' => '2028-02-14', 'ends_on' => '2028-04-14']);
+        AcademicTerm::factory()->for($schoolYear)->create(['name' => 'Term 1', 'sequence' => 1, 'starts_on' => '2027-06-14', 'ends_on' => '2027-08-27']);
+        AcademicTerm::factory()->for($schoolYear)->create(['name' => 'Term 2', 'sequence' => 2, 'starts_on' => '2027-08-30', 'ends_on' => '2027-11-26']);
+        AcademicTerm::factory()->for($schoolYear)->create(['name' => 'Term 3', 'sequence' => 3, 'starts_on' => '2028-02-14', 'ends_on' => '2028-04-14']);
 
         $this->actingAs($this->admin)
             ->put(route('admin.school-years.update', $schoolYear), ['name' => $schoolYear->name, 'starts_on' => '2027-09-01', 'ends_on' => '2028-03-31'])
             ->assertSessionHasErrors([
-                'starts_on' => 'These quarters start before the new start date: 1st Quarter, 2nd Quarter. Edit or delete them first.',
-                'ends_on' => 'These quarters end after the new end date: 4th Quarter. Edit or delete them first.',
+                'starts_on' => 'These terms start before the new start date: Term 1, Term 2. Edit or delete them first.',
+                'ends_on' => 'These terms end after the new end date: Term 3. Edit or delete them first.',
             ]);
 
         expect($schoolYear->refresh()->starts_on->toDateString())->toBe('2027-06-14');
@@ -498,17 +497,17 @@ describe('update', function () {
             ->assertSessionHasErrors(['name' => 'Another school year already uses this name.']);
     });
 
-    it('creates the four quarters of a school year that has none', function () {
+    it('creates the three terms of a school year that has none', function () {
         $schoolYear = SchoolYear::factory()->create(['name' => '2027', 'starts_on' => '2027-01-01', 'ends_on' => '2027-12-31']);
 
         $this->actingAs($this->admin)
             ->put(route('admin.school-years.update', $schoolYear), ['name' => '2027', 'starts_on' => '2027-01-01', 'ends_on' => '2027-12-31', 'create_quarters' => '1'])
-            ->assertSessionHas('status', '2027 was updated. Its 4 quarters were created.');
+            ->assertSessionHas('status', '2027 was updated. Its 3 terms were created.');
 
-        expect($schoolYear->terms()->pluck('name')->all())->toBe(['1st Quarter', '2nd Quarter', '3rd Quarter', '4th Quarter']);
+        expect($schoolYear->terms()->pluck('name')->all())->toBe(['Term 1', 'Term 2', 'Term 3']);
     });
 
-    it('refuses to create quarters again', function () {
+    it('refuses to create terms again', function () {
         $schoolYear = SchoolYear::factory()->create();
         AcademicTerm::factory()->for($schoolYear)->create();
 
@@ -519,7 +518,7 @@ describe('update', function () {
                 'ends_on' => $schoolYear->ends_on->toDateString(),
                 'create_quarters' => '1',
             ])
-            ->assertSessionHasErrors(['create_quarters' => 'This school year already has quarters. Add or edit them on the school year page.']);
+            ->assertSessionHasErrors(['create_quarters' => 'This school year already has terms. Add or edit them on the school year page.']);
 
         expect($schoolYear->terms()->count())->toBe(1);
     });
@@ -536,7 +535,7 @@ describe('update', function () {
                 'ends_on' => '2027-06-30',
                 'make_active' => '1',
             ])
-            ->assertSessionHas('status', "{$schoolYear->name} was updated. It is now the active school year, and {$term->name} is the current quarter.");
+            ->assertSessionHas('status', "{$schoolYear->name} was updated. It is now the active school year, and {$term->name} is the current term.");
 
         expect($schoolYear->refresh()->is_active)->toBeTrue()
             ->and($active->refresh()->is_active)->toBeFalse()
@@ -551,7 +550,7 @@ describe('update', function () {
 });
 
 describe('destroy', function () {
-    it('deletes a school year and its quarters', function () {
+    it('deletes a school year and its terms', function () {
         $schoolYear = SchoolYear::factory()->create(['name' => '2019–2020']);
         $terms = AcademicTerm::factory()->for($schoolYear)->count(4)->create();
 

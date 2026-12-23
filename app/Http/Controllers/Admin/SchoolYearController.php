@@ -19,7 +19,7 @@ use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
- * School year configuration: the list, the create and edit forms, the detail page with its quarters, and deletion.
+ * School year configuration: the list, the create and edit forms, the detail page with its terms, and deletion.
  *
  * School years are an administrator-only resource without a policy; the class-level role middleware repeats the
  * route group's guard so the controller stays protected wherever it is routed.
@@ -85,7 +85,7 @@ class SchoolYearController extends Controller
     }
 
     /**
-     * Create a school year, optionally with four quarters, and optionally make it the active one.
+     * Create a school year, optionally with academic terms, and optionally make it the active one.
      */
     public function store(StoreSchoolYearRequest $request, AcademicCalendar $calendar): RedirectResponse
     {
@@ -93,7 +93,7 @@ class SchoolYearController extends Controller
             $schoolYear = SchoolYear::query()->create($request->safe()->only(['name', 'starts_on', 'ends_on']));
 
             if ($request->boolean('create_quarters')) {
-                $calendar->createQuarters($schoolYear);
+                $calendar->createTerms($schoolYear);
             }
 
             $currentTerm = $request->boolean('make_active') ? $calendar->activateSchoolYear($schoolYear) : null;
@@ -102,8 +102,8 @@ class SchoolYearController extends Controller
         });
 
         $message = $request->boolean('create_quarters')
-            ? "{$schoolYear->name} was created with 4 quarters."
-            : "{$schoolYear->name} was created. Add its quarters next.";
+            ? "{$schoolYear->name} was created with ".AcademicCalendar::termCount($schoolYear->starts_on).' terms.'
+            : "{$schoolYear->name} was created. Add its terms next.";
 
         if ($request->boolean('make_active')) {
             $message .= ' '.$this->activationNote($schoolYear, $currentTerm?->name);
@@ -113,7 +113,7 @@ class SchoolYearController extends Controller
     }
 
     /**
-     * Show a school year with its quarters timeline and classroom counts.
+     * Show a school year with its terms timeline and classroom counts.
      */
     public function show(SchoolYear $schoolYear): View
     {
@@ -138,12 +138,13 @@ class SchoolYearController extends Controller
             ->where('classrooms.school_year_id', $schoolYear->getKey())
             ->distinct()
             ->count('classroom_student.student_id');
+        $termCount = AcademicCalendar::termCount($schoolYear->starts_on);
 
         return view('admin.school-years.show', [
             'schoolYear' => $schoolYear,
             'classroomsByGrade' => $classroomsByGrade,
             'learnersCount' => $learnersCount,
-            'canAddTerm' => $schoolYear->terms->count() < AcademicCalendar::MAX_TERMS,
+            'canAddTerm' => $schoolYear->terms->whereBetween('sequence', [1, $termCount])->count() < $termCount,
         ]);
     }
 
@@ -160,7 +161,7 @@ class SchoolYearController extends Controller
     }
 
     /**
-     * Update a school year's name and dates; optionally create its quarters (when it has none) and activate it.
+     * Update a school year's name and dates; optionally create its terms (when it has none) and activate it.
      */
     public function update(UpdateSchoolYearRequest $request, SchoolYear $schoolYear, AcademicCalendar $calendar): RedirectResponse
     {
@@ -171,7 +172,7 @@ class SchoolYearController extends Controller
             $schoolYear->update($request->safe()->only(['name', 'starts_on', 'ends_on']));
 
             if ($createsQuarters) {
-                $calendar->createQuarters($schoolYear);
+                $calendar->createTerms($schoolYear);
             }
 
             return $activates ? $calendar->activateSchoolYear($schoolYear) : null;
@@ -180,7 +181,7 @@ class SchoolYearController extends Controller
         $message = "{$schoolYear->name} was updated.";
 
         if ($createsQuarters) {
-            $message .= ' Its 4 quarters were created.';
+            $message .= ' Its '.AcademicCalendar::termCount($schoolYear->starts_on).' terms were created.';
         }
 
         if ($activates) {
@@ -191,7 +192,7 @@ class SchoolYearController extends Controller
     }
 
     /**
-     * Delete a school year (its quarters cascade), unless it is active or has classrooms.
+     * Delete a school year (its terms cascade), unless it is active or has classrooms.
      */
     public function destroy(SchoolYear $schoolYear): RedirectResponse
     {
@@ -242,7 +243,7 @@ class SchoolYearController extends Controller
     private function activationNote(SchoolYear $schoolYear, ?string $currentTermName): string
     {
         return $currentTermName !== null
-            ? "It is now the active school year, and {$currentTermName} is the current quarter."
-            : 'It is now the active school year. No quarter covers today, so choose the current quarter.';
+            ? "It is now the active school year, and {$currentTermName} is the current term."
+            : 'It is now the active school year. No term covers today, so choose the current term.';
     }
 }
